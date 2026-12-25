@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   # Ветка, а не тег: APK двойника подписан разовым ключом, а сборка по тегу без постоянного ключа запрещена.
   push:
-    branches: ['twin-run', 'twin-run3']
+    branches: ['twin-run14']
 
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: write
     env:
-      PROFILE: parity-a11
+      PROFILE: parity-user
       VIN: LTWNA0009S0000001
       PKG: ru.bz3x.assistant
       KB: helium314.keyboard
@@ -80,7 +80,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/bz3x-twin/cache
-          key: sdk-${{ runner.os }}-parity-a11-${{ hashFiles('src/bz3x_studio/twin/sdk_catalog.json') }}
+          key: sdk-${{ runner.os }}-parity-user-${{ hashFiles('src/bz3x_studio/twin/sdk_catalog.json') }}
 
       - name: SDK
         run: uv run --no-sync bz3x-studio twin sdk-install --profile "$PROFILE"
