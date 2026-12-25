@@ -1,0 +1,52 @@
+12-25 12:42:39.621   287   287 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 12:42:39.641   287   287 I AndroidRuntime: Using default boot image
+12-25 12:42:39.641   287   287 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:42:42.451   718   718 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 12:42:45.985  1706  1706 I Toy     : carui: служба кнопок подключена, привязок: 0
+12-25 12:42:46.344  1706  1917 I Toy     : screen: перевод экрана: словарь 17397, включён: true
+12-25 12:42:50.715  1706  1706 I Toy     : boot: android.intent.action.LOCKED_BOOT_COMPLETED: Той выключен водителем, не запускаю
+12-25 12:42:53.009  2953  2980 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 12:42:53.556  1706  1706 I Toy     : boot: android.intent.action.BOOT_COMPLETED: Той выключен водителем, не запускаю
+12-25 12:42:58.319  2184  2252 D GetConfigurationSnapsho: e_for_dp, true, 2, 0), Flag(ReviewConsumption__enable_review_consumption_redesign, true, 2, 0), Flag(ReviewConsumption__enable_review_consumption_redesign_for_vx, true, 2, 0), Flag(ReviewConsumption__review_consumption_redesign_no_op, false, 2, 0), Flag(RpcReport__enable_all_rpc_logging, false, 2, 0), Flag(RpcReport__enable_dfe_request_logging, false, 2, 0), Flag(Scheduler__disable_fallback_wakeup_manager, true, 2, 0), Flag(Scheduler__enable_constraints_mapping_on_job_scheduling, true, 2, 0), Flag(ScreenshotClusterOptimization__enable_first_level_image_prioritization, true, 2, 0), Flag(ScreenshotClusterOptimization__enable_two_rotating_views, true, 2, 0), Flag(SeamlessTransitions__navigation_debounce_timeout, '', 5, 0), Flag(SearchSuggestPage__killswitch_safe_search_recent_suggestions, false, 2, 0), Flag(SecurityHub__enable_play_protect_and_mainline_integrations, true, 2, 0), Flag(SecurityHub__enable_warning_card_actions, false, 2, 0), Flag(SelfUpdate__enable_self_update_v2, true, 2, 0), Flag(SelfUpdate__free_up_space_for_splits_all_at_once, false, 2, 0), Flag(SelfUpdate__use_download_service, true, 2, 0), Flag(SerpLazyColumn__is_enabled, false, 2, 0), Flag(ServerDrivenSearchListResults__enable_search_list_results_card_view, true, 2, 0), Flag(ServerDrivenTopCharts__enable_top_charts_card_view, true, 2, 0), Flag(SettingsPage__legal_notice_menu_url, 'https://support.google.com/googleplay/?p=about_play', 4, 0), Flag(SharedCacheClearing__unique_id, 0, 1, 0), Flag(SingletonViewPool__enable_singleton_view_pool, true, 2, 0), Flag(StickyTab__sticky_tab_reset_value, 268101556, 1, 0), Flag(StopParsingGclid__enable_stop_parsing_gclid, false, 2, 0), Flag(StreamSystem__enable_sticky_cluster, false, 2, 0), Flag(SubscriptionSkus__enable_hygiene_job_for_install_and_subscribe_cleanup, false, 2, 0), Flag(SubscriptionSkus__enable_primary_install_and_subscribe_action_button, false, 2, 0), Flag(TestNetwork__use_dfe_v2, false, 2, 0), Flag(TestingPrograms__disable_share_for_pre_release_app, true, 2, 0), Flag(TestingPrograms__enable_closed_testing_program_details_page, true, 2, 0), Flag(TestingPrograms__enable_internal_testing_program_details_page, true, 2, 0), Flag(TestingPrograms__enable_showing_beta_module_for_unowned_app, true, 2, 0), Flag(ToolbarFramework__enable_toolbar_framework, false, 2, 0), Flag(TopCharts__enforce_peeking_on_inline_top_charts, false, 2, 0), Flag(ToyFeature__is_enabled, false, 2, 0), Flag(TubeskyAddUserEmailSettings__is_enabled, false, 2, 0), Flag(TubeskyMenuOptimization2__is_enabled, true, 2, 0), Flag(TubeskyPermissionAudit__is_enabled, false, 2, 0), Flag(TubeskyTabV2__is_enabled, true, 2, 0), Flag(UiComponentFlattenHierarchy__migrate_wide_media_cl20, true, 2, 0), Flag(UiComponentFlattenHierarchy__use_install_aware_thumbnail_lite, true, 2, 0), Flag(UiComponentFlattenHierarchy__use_install_bar_view_lite, true, 2, 0), Flag(UiComponentFlattenHierarchy__use_metadata_bar_lite, true, 2, 0), Flag(UiComponentFlattenHierarchy__use_rotating_screenshots_lite, true, 2, 0), Flag(UiComponentFlattenHierarchy__use_single_button_install_bar_action_button_group_view, true, 2, 0), Flag(UiComponentFlattenHierarchy__use_youtube_video_player_view_stub, false, 2, 0), Flag(UiLoggingNano2LiteMigration__enable_psuie_group_lite_serialization, false, 2, 0), Flag(UnauthStableFeatures__enable_unauth_notification_settings_padding, false, 2, 0), Flag(UnauthStableFeatures__send_additional_headers_for_unauth_requests, false, 2, 0), Flag(Unicorn__enable_user_settings_hidden_apps, true, 2, 0), Flag(UnifiedAppStatus__gms_middleware_allowed_packages_beyond_system_services, 'ChZjb20uZ29vZ2xlLmFuZHJvaWQuZ21zCiFjb20uZ29vZ2xlLmFuZHJvaWQubW9kdWxlbWV0YWRhdGE', 5, 0), Flag(UnifiedAppStatus__unified_app_status_allowed_callers, 'ChZjb20uZ29vZ2xlLmFuZHJvaWQuZ21z', 5, 0), Flag(UnifiedAppStatus__unified_app_status_burst_capacity, 10, 1, 0), Flag(UnifiedAppStatus__unified_app_status_refill_rate_per_second, 10.0, 3, 0), Flag(UnifiedAppStatus__unified_app_status_update_check_timeout, 'C
+12-25 12:44:10.232  3604  3604 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:44:10.233  3604  3604 I AndroidRuntime: Using default boot image
+12-25 12:44:10.233  3604  3604 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:44:10.424  3604  3604 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 12:44:10.850  3604  3604 D AndroidRuntime: Shutting down VM
+12-25 12:44:16.446  3626  3626 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:44:16.447  3626  3626 I AndroidRuntime: Using default boot image
+12-25 12:44:16.447  3626  3626 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:44:16.676  3626  3626 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:44:17.729  3626  3626 D AndroidRuntime: Shutting down VM
+12-25 12:44:17.746  1706  1706 I Toy     : carui: служба кнопок подключена, привязок: 0
+12-25 12:44:17.825  1706  3647 I Toy     : screen: перевод экрана: словарь 17397, включён: true
+12-25 12:44:34.628  3691  3691 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:44:34.628  3691  3691 I AndroidRuntime: Using default boot image
+12-25 12:44:34.628  3691  3691 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:44:34.834  3691  3691 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 12:44:34.843  3691  3691 D AndroidRuntime: Shutting down VM
+12-25 12:44:56.956  3743  3743 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:44:56.957  3743  3743 I AndroidRuntime: Using default boot image
+12-25 12:44:56.957  3743  3743 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:44:57.170  3743  3743 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:44:58.209  3743  3743 D AndroidRuntime: Shutting down VM
+12-25 12:44:58.230  1706  1706 I Toy     : carui: служба кнопок подключена, привязок: 0
+12-25 12:44:58.319  1706  3761 I Toy     : screen: перевод экрана: словарь 17397, включён: true
+12-25 12:44:58.708  3764  3764 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:44:58.709  3764  3764 I AndroidRuntime: Using default boot image
+12-25 12:44:58.709  3764  3764 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:44:58.916  3764  3764 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 12:44:58.926  3764  3764 D AndroidRuntime: Shutting down VM
+12-25 12:44:58.936  1706  1706 I Toy     : toy: включён на экране
+12-25 12:44:59.002  1706  3779 I Toy     : car: CarPropertyManager: true
+12-25 12:44:59.912  1706  3779 I Toy     : mouth: голос готов
+12-25 12:45:01.192  1706  3779 I Toy     : ear: слух готов, точная модель: true
+12-25 12:45:01.215  1706  3786 I Toy     : mic: микрофон открыт, источник 6
+12-25 12:45:04.321  1706  3786 I Toy     : mic: одни нули 3 с, перезапуск
+12-25 12:45:04.351  1706  3786 I Toy     : mic: микрофон открыт, источник 6
+12-25 12:45:07.455  1706  3786 I Toy     : mic: одни нули 3 с, перезапуск
+12-25 12:45:07.485  1706  3786 I Toy     : mic: микрофон открыт, источник 6
+12-25 12:45:10.590  1706  3786 I Toy     : mic: одни нули 3 с, перезапуск
+12-25 12:45:10.621  1706  3786 I Toy     : mic: микрофон открыт, источник 6
+12-25 12:45:13.725  1706  3786 I Toy     : mic: одни нули 3 с, перезапуск
+12-25 12:45:13.756  1706  3786 I Toy     : mic: микрофон открыт, источник 6

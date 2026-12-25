@@ -1,0 +1,274 @@
+Ноутбук: 80 %, от сети.
+ВНИМАНИЕ: Нет APK: RuStore (MISSING_ASSETS.md, раздел 1).
+ВНИМАНИЕ: config/hide-packages.txt пуст или его нет: модуль 1 ничего не скроет у водителя.
+Не закрывайте крышку ноутбука до строки ИТОГ: закрытая крышка усыпляет Windows, даже когда программа запретила сон.
+Профиль диагностики: bz3x_studio/obd/default_profile.json (SHA-256 e9782d07572f…).
+ELS27 на COM7, 115200 бод: ELM327 v1.4b, STN (STN2232 v5.10.3).
+Проверка кабеля: 40 запросов напряжения ...
+бортсеть 13.80 В, зона зелёная: запись разрешена
+ГУ ответило на шине HS-CAN 500 кбит/с, контакты 6 и 14.
+Адаптер: ELM327 v1.4b, STN2232 v5.10.3
+Порт: COM7, 115200 бод; кабель: 40 из 40 ответов.
+бортсеть 13.80 В, зона зелёная: запись разрешена
+ГУ на шине HS-CAN 500 кбит/с, контакты 6 и 14, VIN LTW**********0001.
+USB-отладка включена, жду 3 с, пока ГУ поднимет adb ...
+prepare_usb_service: USB-отладка ГУ включена
+  1003 → 5003001E01F4
+  3101FF01 → 7101FF0100
+Машина по документам: Twin AAOS 11 2025, VIN LTW**********0001
+  ВНИМАНИЕ: Нет APK: RuStore (MISSING_ASSETS.md, раздел 1).
+Ищу машину ...
+Машина на связи (emulator-5558). Читаю данные, в машине ничего не меняется ...
+Снимок 1/29: getprop
+Снимок 2/29: settings list global
+Снимок 3/29: cmd deviceidle whitelist
+Снимок 4/29: am get-config
+Снимок 5/29: cmd overlay list
+Снимок 6/29: settings --user 0 list system
+Снимок 7/29: settings --user 0 list secure
+Снимок 8/29: pm list packages -U --show-versioncode --user 0
+Снимок 9/29: pm list packages -u --user 0
+Снимок 10/29: pm list packages -d --user 0
+Снимок 11/29: cmd role get-role-holders --user 0 android.app.role.ASSISTANT
+Снимок 12/29: settings --user 10 list system
+Снимок 13/29: settings --user 10 list secure
+Снимок 14/29: pm list packages -U --show-versioncode --user 10
+Снимок 15/29: pm list packages -u --user 10
+Снимок 16/29: pm list packages -d --user 10
+Снимок 17/29: cmd role get-role-holders --user 10 android.app.role.ASSISTANT
+Снимок 18/29: settings --user 11 list system
+Снимок 19/29: settings --user 11 list secure
+Снимок 20/29: pm list packages -U --show-versioncode --user 11
+Снимок 21/29: pm list packages -u --user 11
+Снимок 22/29: pm list packages -d --user 11
+Снимок 23/29: cmd role get-role-holders --user 11 android.app.role.ASSISTANT
+Снимок 24/29: settings --user 13 list system
+Снимок 25/29: settings --user 13 list secure
+Снимок 26/29: pm list packages -U --show-versioncode --user 13
+Снимок 27/29: pm list packages -u --user 13
+Снимок 28/29: pm list packages -d --user 13
+Снимок 29/29: cmd role get-role-holders --user 13 android.app.role.ASSISTANT
+
+Модуль 1, экран 14,6". Шагов: 1.
+  1. настройка system/system_locales = 'ru-RU,en-US'
+     откат: вернуть настройку system/system_locales = 'en-US'
+Шаг 1/1: настройка system/system_locales = 'ru-RU,en-US'
+
+Модуль 2, приборка: пропущен, на дисплей приборки программа ничего не выводит: там спидометр, передача и контрольные лампы, закрывать их нельзя.
+  Заметка: Приборка: дисплей Android 1 (1080×600). Язык на ней меняет модуль 1: конфигурация Android общая для всех дисплеев.
+  Заметка: Дисплеи Android: 0 (1920×1080, INTERNAL), 1 (1080×600, EXTERNAL), 3 (1080×500, VIRTUAL), 4 (1128×916, VIRTUAL).
+  Заметка: Зоны CarOccupantZoneService: 0: MAIN, 1: INSTRUMENT_CLUSTER.
+  Заметка: Службы, связанные с машиной: car_service, com.android.car.procfsinspector.
+  Заметка: InstrumentClusterService: ** Dumping InstrumentClusterService | **InstrumentClusterService** | bound with renderer: true | renderer service: android.car.cluster.renderer.IInstrumentCluster$Stub$Proxy@87d7936 | context owner: uid: 0, pid: 0 | mRenderingServiceConfig:android.car.cluster/.ClusterRenderingService | mIInstrumentClusterNavigationFromRenderer:null
+
+Модуль 3, голос. Шагов: 16.
+  1. установить ru.bz3x.assistant версии 12 (файлов: 1)
+     откат: удалить ru.bz3x.assistant у пользователя 13
+  2. выдать ru.bz3x.assistant разрешение android.permission.RECORD_AUDIO
+     откат: отозвать у ru.bz3x.assistant разрешение android.permission.RECORD_AUDIO
+  3. выдать ru.bz3x.assistant разрешение android.permission.READ_CONTACTS
+     откат: отозвать у ru.bz3x.assistant разрешение android.permission.READ_CONTACTS
+  4. выдать ru.bz3x.assistant разрешение android.permission.CALL_PHONE
+     откат: отозвать у ru.bz3x.assistant разрешение android.permission.CALL_PHONE
+  5. выдать ru.bz3x.assistant разрешение android.permission.READ_PHONE_STATE
+     откат: отозвать у ru.bz3x.assistant разрешение android.permission.READ_PHONE_STATE
+  6. выдать ru.bz3x.assistant разрешение android.permission.ACCESS_FINE_LOCATION
+     откат: отозвать у ru.bz3x.assistant разрешение android.permission.ACCESS_FINE_LOCATION
+  7. выдать ru.bz3x.assistant разрешение android.permission.ACCESS_COARSE_LOCATION
+     откат: отозвать у ru.bz3x.assistant разрешение android.permission.ACCESS_COARSE_LOCATION
+  8. выдать ru.bz3x.assistant разрешение android.car.permission.CAR_SPEED
+     откат: отозвать у ru.bz3x.assistant разрешение android.car.permission.CAR_SPEED
+  9. ru.bz3x.assistant: SYSTEM_ALERT_WINDOW = allow
+     откат: ru.bz3x.assistant: SYSTEM_ALERT_WINDOW = default
+  10. ru.bz3x.assistant: WRITE_SETTINGS = allow
+     откат: ru.bz3x.assistant: WRITE_SETTINGS = default
+  11. ru.bz3x.assistant: RUN_IN_BACKGROUND = allow
+     откат: ru.bz3x.assistant: RUN_IN_BACKGROUND = default
+  12. ru.bz3x.assistant: RUN_ANY_IN_BACKGROUND = allow
+     откат: ru.bz3x.assistant: RUN_ANY_IN_BACKGROUND = default
+  13. добавить ru.bz3x.assistant в белый список энергосбережения
+     откат: убрать ru.bz3x.assistant из белого списка энергосбережения
+  14. настройка secure/enabled_accessibility_services = 'com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService:ru.bz3x.assistant/ru.bz3x.assistant.CarUi'
+     откат: вернуть настройку secure/enabled_accessibility_services = 'com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService'
+  15. запустить ru.bz3x.assistant/.MainActivity
+     откат: остановить ru.bz3x.assistant
+  16. передать ключ облака приложению ru.bz3x.assistant
+     откат: остановить ru.bz3x.assistant
+  Заметка: Роль ассистента не назначена или не читается: программа её не трогает.
+  Заметка: Активных записей с микрофона нет.
+Шаг 1/16: установить ru.bz3x.assistant версии 12 (файлов: 1)
+Пробные шаги (1) записаны. Жду 10 с и проверяю систему ...
+Шаг 2/16: выдать ru.bz3x.assistant разрешение android.permission.RECORD_AUDIO
+Шаг 3/16: выдать ru.bz3x.assistant разрешение android.permission.READ_CONTACTS
+Шаг 4/16: выдать ru.bz3x.assistant разрешение android.permission.CALL_PHONE
+Шаг 5/16: выдать ru.bz3x.assistant разрешение android.permission.READ_PHONE_STATE
+Шаг 6/16: выдать ru.bz3x.assistant разрешение android.permission.ACCESS_FINE_LOCATION
+Шаг 7/16: выдать ru.bz3x.assistant разрешение android.permission.ACCESS_COARSE_LOCATION
+Шаг 8/16: выдать ru.bz3x.assistant разрешение android.car.permission.CAR_SPEED
+Шаг 9/16: ru.bz3x.assistant: SYSTEM_ALERT_WINDOW = allow
+Шаг 10/16: ru.bz3x.assistant: WRITE_SETTINGS = allow
+Шаг 11/16: ru.bz3x.assistant: RUN_IN_BACKGROUND = allow
+Шаг 12/16: ru.bz3x.assistant: RUN_ANY_IN_BACKGROUND = allow
+Шаг 13/16: добавить ru.bz3x.assistant в белый список энергосбережения
+Шаг 14/16: настройка secure/enabled_accessibility_services = 'com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService:ru.bz3x.assistant/ru.bz3x.assistant.CarUi'
+Шаг 15/16: запустить ru.bz3x.assistant/.MainActivity
+Шаг 16/16: передать ключ облака приложению ru.bz3x.assistant
+
+Модуль 4, приложения. Шагов: 4.
+  1. установить helium314.keyboard версии 4201 (файлов: 1)
+     откат: удалить helium314.keyboard у пользователя 13
+  2. выдать helium314.keyboard разрешение android.permission.READ_CONTACTS
+     откат: отозвать у helium314.keyboard разрешение android.permission.READ_CONTACTS
+  3. настройка secure/enabled_input_methods = 'com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService:helium314.keyboard/.latin.LatinIME'
+     откат: вернуть настройку secure/enabled_input_methods = 'com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService'
+  4. настройка secure/default_input_method = 'helium314.keyboard/.latin.LatinIME'
+     откат: вернуть настройку secure/default_input_method = 'com.google.android.apps.automotive.inputmethod/.InputMethodService'
+  Заметка: Клавиатура HeliBoard будет включена и выбрана по умолчанию: русская и английская раскладки, язык меняется кнопкой с глобусом или долгим нажатием пробела.
+Шаг 1/4: установить helium314.keyboard версии 4201 (файлов: 1)
+Пробные шаги (1) записаны. Жду 10 с и проверяю систему ...
+Шаг 2/4: выдать helium314.keyboard разрешение android.permission.READ_CONTACTS
+Шаг 3/4: настройка secure/enabled_input_methods = 'com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService:helium314.keyboard/.latin.LatinIME'
+Шаг 4/4: настройка secure/default_input_method = 'helium314.keyboard/.latin.LatinIME'
+
+Слой автономности. Шагов: 2.
+  1. настройка global/auto_time_zone = '0'
+     откат: вернуть настройку global/auto_time_zone = '1'
+  2. настройка global/ntp_server = 'ntp.msk-ix.ru'
+     откат: удалить настройку global/ntp_server
+  Заметка: Часовой пояс Etc/UTC: shell этой сборки не меняет пояс (нет cmd alarm set-timezone). Поставьте Europe/Moscow в настройках вручную.
+  Заметка: Яндекс Навигатора у водителя пока нет: водитель поставит его из RuStore. Работу в фоне ему включит следующий запуск кнопки 3 или автопилота.
+Шаг 1/2: настройка global/auto_time_zone = '0'
+Пробные шаги (1) записаны. Жду 10 с и проверяю систему ...
+Шаг 2/2: настройка global/ntp_server = 'ntp.msk-ix.ru'
+Жду 15 с: Android сохраняет записанное на диск ...
+Перезагружаю магнитолу (обычная перезагрузка Android) ...
+Магнитола загрузилась, жду профиль водителя на экране ...
+Приёмка: 5 проверок, до 120 с ...
+
+Перезагружаю магнитолу последний раз: закрываю служебный режим USB ...
+
+Отчёт визита 20261225-123633Z
+Режим: запись в машину с журналом отката.
+Машина: Twin AAOS 11 2025, VIN LTW**********0001
+Магнитола: emulator-5558
+ПО: Google/sdk_gcar_x86_64/generic_64bitonly_x86_64:11/RAG1.220602.001/8674405:user/release-keys
+Профиль водителя: пользователь 13
+Приборка: отдельный дисплей Android (сценарий A)
+
+Перед началом:
+  Нет APK: RuStore (MISSING_ASSETS.md, раздел 1).
+  Заводской архив снят: vehicles/v-c9888a02c7adf2244355/backups/FACTORY_ORIGINAL.
+
+Что машина разрешает:
+  OK: Права adb: uid 2000, SELinux Enforcing, Android 11 (API 30), сборка user, водитель: пользователь 13.
+  ВНИМАНИЕ: Есть ли русский в прошивке магнитолы, прочитать не удалось. Если его нет, надписи штатных экранов переведёт Той, русский текст появится поверх китайского.
+  OK: Можно: запись настроек (язык и разрешения).
+  ВНИМАНИЕ: Машина не даёт: скрытие приложений (pm hide). Шаг пойдёт запасным путём или будет пропущен.
+  ВНИМАНИЕ: Не проверено: отключение приложений для водителя (pm disable-user). Первая попытка покажет, пускает ли машина.
+  ВНИМАНИЕ: Не проверено: установка APK по сессии (pm install-create). Первая попытка покажет, пускает ли машина.
+  OK: Можно: выдача разрешений (pm grant).
+  OK: Можно: режимы appops (окна поверх, фон).
+  OK: Можно: белый список энергосбережения.
+  OK: Можно: доступ к уведомлениям (мост навигации).
+
+Модуль 1, экран 14,6": записан, проверено шагов: 1
+  Прогон: 9d3b207e-cdd7-4d73-a6b2-b05b1d5b877d
+  1. проверен: настройка system/system_locales = 'ru-RU,en-US'
+
+Модуль 2, приборка: пропущен: на дисплей приборки программа ничего не выводит: там спидометр, передача и контрольные лампы, закрывать их нельзя
+  Заметка: Приборка: дисплей Android 1 (1080×600). Язык на ней меняет модуль 1: конфигурация Android общая для всех дисплеев.
+  Заметка: Дисплеи Android: 0 (1920×1080, INTERNAL), 1 (1080×600, EXTERNAL), 3 (1080×500, VIRTUAL), 4 (1128×916, VIRTUAL).
+  Заметка: Зоны CarOccupantZoneService: 0: MAIN, 1: INSTRUMENT_CLUSTER.
+  Заметка: Службы, связанные с машиной: car_service, com.android.car.procfsinspector.
+  Заметка: InstrumentClusterService: ** Dumping InstrumentClusterService | **InstrumentClusterService** | bound with renderer: true | renderer service: android.car.cluster.renderer.IInstrumentCluster$Stub$Proxy@87d7936 | context owner: uid: 0, pid: 0 | mRenderingServiceConfig:android.car.cluster/.ClusterRenderingService | mIInstrumentClusterNavigationFromRenderer:null
+
+Модуль 3, голос: записан, проверено шагов: 16
+  Прогон: e93a8362-ad3e-47d2-aa00-e696f38d5e36
+  1. проверен: установить ru.bz3x.assistant версии 12 (файлов: 1)
+  2. проверен: выдать ru.bz3x.assistant разрешение android.permission.RECORD_AUDIO
+  3. проверен: выдать ru.bz3x.assistant разрешение android.permission.READ_CONTACTS
+  4. проверен: выдать ru.bz3x.assistant разрешение android.permission.CALL_PHONE
+  5. проверен: выдать ru.bz3x.assistant разрешение android.permission.READ_PHONE_STATE
+  6. проверен: выдать ru.bz3x.assistant разрешение android.permission.ACCESS_FINE_LOCATION
+  7. проверен: выдать ru.bz3x.assistant разрешение android.permission.ACCESS_COARSE_LOCATION
+  8. проверен: выдать ru.bz3x.assistant разрешение android.car.permission.CAR_SPEED
+  9. проверен: ru.bz3x.assistant: SYSTEM_ALERT_WINDOW = allow
+  10. проверен: ru.bz3x.assistant: WRITE_SETTINGS = allow
+  11. проверен: ru.bz3x.assistant: RUN_IN_BACKGROUND = allow
+  12. проверен: ru.bz3x.assistant: RUN_ANY_IN_BACKGROUND = allow
+  13. проверен: добавить ru.bz3x.assistant в белый список энергосбережения
+  14. проверен: настройка secure/enabled_accessibility_services = 'com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService:ru.bz3x.assistant/ru.bz3x.assistant.CarUi'
+  15. проверен: запустить ru.bz3x.assistant/.MainActivity
+  16. проверен: передать ключ облака приложению ru.bz3x.assistant
+  Заметка: Роль ассистента не назначена или не читается: программа её не трогает.
+  Заметка: Активных записей с микрофона нет.
+
+Модуль 4, приложения: записан, проверено шагов: 4
+  Прогон: 6fb34bf7-d973-4dcb-abf9-20f762a2b4f6
+  1. проверен: установить helium314.keyboard версии 4201 (файлов: 1)
+  2. проверен: выдать helium314.keyboard разрешение android.permission.READ_CONTACTS
+  3. проверен: настройка secure/enabled_input_methods = 'com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService:helium314.keyboard/.latin.LatinIME'
+  4. проверен: настройка secure/default_input_method = 'helium314.keyboard/.latin.LatinIME'
+  Заметка: Клавиатура HeliBoard будет включена и выбрана по умолчанию: русская и английская раскладки, язык меняется кнопкой с глобусом или долгим нажатием пробела.
+
+Слой автономности: записан, проверено шагов: 2
+  Прогон: 85f5a7dc-4ee9-4b5c-acce-ae9421c0af3b
+  1. проверен: настройка global/auto_time_zone = '0'
+  2. проверен: настройка global/ntp_server = 'ntp.msk-ix.ru'
+  Заметка: Часовой пояс Etc/UTC: shell этой сборки не меняет пояс (нет cmd alarm set-timezone). Поставьте Europe/Moscow в настройках вручную.
+  Заметка: Яндекс Навигатора у водителя пока нет: водитель поставит его из RuStore. Работу в фоне ему включит следующий запуск кнопки 3 или автопилота.
+
+Перезагрузка: выполнена, магнитола загрузилась, на экране водитель.
+
+Проверка после перезагрузки:
+  Все записанные шаги на месте.
+
+Приёмка (5 проверок):
+  1. язык ru-RU: в норме
+  2. пользователь и пакеты: в норме
+  3. наложения: в норме
+  4. автономность и разрешения: в норме
+  5. лаунчер стабилен 15 с, слот A/B тот же: в норме
+
+Предупреждения:
+  Android не сообщил VIN: сверка с VIN по CAN не выполнена.
+  Проба cmd alarm help не ответила: часовой пояс не меняется.
+  Нет APK: RuStore (MISSING_ASSETS.md, раздел 1).
+  config/hide-packages.txt пуст или его нет: модуль 1 ничего не скроет у водителя.
+  После последней перезагрузки магнитола снова видна по кабелю: отладка USB у неё включена постоянно. Если телефон в этом разъёме не заряжается, выключите «Отладку по USB» в Параметрах разработчика магнитолы.
+
+Диагностика ELS27:
+  Адаптер ELM327 v1.4b (STN2232 v5.10.3), COM7, 115200 бод.
+  бортсеть 13.80 В, зона зелёная: запись разрешена
+  Шина: HS-CAN 500 кбит/с, контакты 6 и 14.
+  adb: ГУ emulator-5558; серийник впервые запишется за машиной после Фазы 0.
+  Кабель USB: 1 МБ туда и обратно, SHA-256 совпала.
+  Серийник MCU ГУ: MCU2026A0001234567890.
+  USB-отладка: USB-отладка ГУ включена.
+  Коды ГУ: осталась: B1A11-55: кузов, код производителя; подтверждена (статус 08)
+  Коды ГУ: осталась: U0146-87: сеть обмена данными, общий код; ошибка сейчас, подтверждена (статус 09)
+  Коды не стирались: стирание только с ключом --clear-dtc.
+  Файл: obd_probe_report.json в папке отчёта.
+  assistant-report.txt сохранён в папке отчёта и в папке программы; кнопка 4 не нужна.
+  После загрузки магнитола открывает тот профиль, что и после каждого включения машины. Если на экране гость, войдите в профиль водителя: русский язык и Той там.
+
+Аудит локализации: как было до визита (только чтение):
+  Ветка прошивки не определена по ro.build.display.id.
+  Сейчас первым языком стоит en-US, а не ru-RU.
+  Нет клавиатуры с русской раскладкой.
+  Часовой пояс берётся из сети автоматически (auto_time_zone=1).
+  Файлы: localization_audit.json, installed_packages_review.txt в папке Фазы 0.
+
+Падения приложений:
+  После записи ничего не падало (журнал crash Android).
+
+Визит в реестре: закрыт: приёмка пройдена
+
+ИТОГ: готово. Пропущенное перечислено выше с причиной.
+
+Данные Фазы 0: /home/runner/work/_temp/bz3x-data/vehicles/v-c9888a02c7adf2244355/phase0/20261225-123633Z
+
+Журнал команд adb: /home/runner/work/_temp/bz3x-data/vehicles/v-c9888a02c7adf2244355/visits/0529d427-dc30-4d78-afb8-fa927051b161/20261225-123633Z/debug.jsonl
+
+Отчёт сохранён: /home/runner/work/_temp/bz3x-data/vehicles/v-c9888a02c7adf2244355/visits/0529d427-dc30-4d78-afb8-fa927051b161/20261225-123633Z/visit-report.txt
+ELS27: процедура USB вызвана 1 раз
