@@ -1,0 +1,2 @@
+Broadcasting: Intent { flg=0x400020 cmp=ru.bz3x.assistant/.StatusReceiver }
+Broadcast completed: result=-1, data="sha=b52578da411b313e6a8096cad4e9b0425688adbd4826e7cc78c7c6d8a24e4f5f;mic=1;overlay=1;carui=1;on=1;ru=1;labels=0;missed=0"

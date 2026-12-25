@@ -1,0 +1,58 @@
+--------- beginning of crash
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: Process: com.google.android.partnersetup, PID: 3536
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: java.lang.RuntimeException: Unable to start receiver com.google.android.partnersetup.GooglePartnerSetup: java.lang.SecurityException: Failed to find provider com.google.android.gsf.gservices for user 12; expected to find a valid ContentProvider for this authority
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4504)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2286)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8253)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: Caused by: java.lang.SecurityException: Failed to find provider com.google.android.gsf.gservices for user 12; expected to find a valid ContentProvider for this authority
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3079)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3063)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3046)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:2988)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1032)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2728)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2676)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at ga.h(PG:3)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at ga.e(PG:1)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at u.E(PG:5)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at com.google.android.partnersetup.GooglePartnerSetup.onReceive(PG:20)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4495)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	... 9 more
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: Caused by: android.os.RemoteException: Remote stack trace:
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:379)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.content.IContentService$Stub.onTransact(IContentService.java:486)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Binder.execTransactInternal(Binder.java:1358)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 	at android.os.Binder.execTransact(Binder.java:1304)
+12-25 12:40:09.676  3536  3536 E AndroidRuntime: 
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: Process: com.google.android.partnersetup, PID: 3582
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: java.lang.SecurityException: Failed to find provider com.google.android.gsf.gservices for user 12; expected to find a valid ContentProvider for this authority
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3079)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3063)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3046)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:2988)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1032)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2728)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2676)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at ga.h(PG:3)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at ga.e(PG:1)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at u.E(PG:5)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at kr.a(PG:3)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at eu.a(PG:3)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at ck.run(PG:13)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8253)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-25 12:40:10.127  3582  3582 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)

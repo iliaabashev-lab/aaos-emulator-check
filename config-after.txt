@@ -1,0 +1,2 @@
+config: mcc310-mnc260-ru-rRU,en-rUS-ldltr-sw1080dp-w1920dp-h908dp-xlarge-long-notround-nowidecg-lowdr-land-car-notnight-mdpi-finger-keysexposed-qwerty-navexposed-dpad-1920x984-v34
+abi: x86_64

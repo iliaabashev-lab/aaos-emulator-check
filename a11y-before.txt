@@ -1,0 +1,1 @@
+com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService

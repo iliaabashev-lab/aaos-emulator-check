@@ -1,0 +1,63 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 12 active services:
+  * ServiceRecord{c0b0e90 u12 ru.bz3x.assistant/.VoiceService}
+    intent={cmp=ru.bz3x.assistant/.VoiceService}
+    packageName=ru.bz3x.assistant
+    processName=ru.bz3x.assistant
+    baseDir=/data/app/~~N351ajhijgyb_PFFeGsq_g==/ru.bz3x.assistant-_FkE9S0vBf46L4XoC-W60Q==/base.apk
+    dataDir=/data/user/12/ru.bz3x.assistant
+    app=ProcessRecord{3439abc 1984:ru.bz3x.assistant/u12a234}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
+    mAllowWIUInBindService=DENIED
+    mAllowWIUByBindings=PROC_STATE_TOP
+    allowUiJobScheduling=true
+    recentCallingPackage=ru.bz3x.assistant
+    recentCallingUid=1210234
+    allowStartForeground=PROC_STATE_TOP
+    mAllowStartInBindService=DENIED
+    mAllowStartByBindings=PROC_STATE_TOP
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: ru.bz3x.assistant; callingUid: 1210234; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=ru.bz3x.assistant/.VoiceService }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:30; callerTargetSdkVersion:30; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=1 types=00000080 foregroundNoti=Notification(channel=toy shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 actions=1 vis=PRIVATE)
+    createTime=-1m50s715ms startingBgTimeout=--
+    lastActivity=-1m50s711ms restartTime=-1m50s711ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{b8f5f31 u12 ru.bz3x.assistant/.CarUi}
+    intent={cmp=ru.bz3x.assistant/.CarUi}
+    packageName=ru.bz3x.assistant
+    processName=ru.bz3x.assistant
+    permission=android.permission.BIND_ACCESSIBILITY_SERVICE
+    baseDir=/data/app/~~N351ajhijgyb_PFFeGsq_g==/ru.bz3x.assistant-_FkE9S0vBf46L4XoC-W60Q==/base.apk
+    dataDir=/data/user/12/ru.bz3x.assistant
+    app=ProcessRecord{3439abc 1984:ru.bz3x.assistant/u12a234}
+    mIsAllowedBgActivityStartsByBinding=true
+    mAllowWhileInUsePermissionInFgsReason=DENIED
+    mAllowWIUInBindService=PROC_STATE_PERSISTENT
+    mAllowWIUByBindings=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    allowStartForeground=DENIED
+    mAllowStartInBindService=PROC_STATE_PERSISTENT
+    mAllowStartByBindings=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=ru.bz3x.assistant/.CarUi }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<b60b590 android.intent.action.BOOT_COMPLETED/u12,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:30; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-1m52s694ms startingBgTimeout=--
+    lastActivity=-1m51s483ms restartTime=-1m51s483ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{f80cced CREATE}:
+      intent={cmp=ru.bz3x.assistant/.CarUi}
+      binder=android.os.BinderProxy@495a722
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{2f0b5b3 ProcessRecord{66a7a9c 650:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{f0a46af u0 CR FGSA CAPS ru.bz3x.assistant/.CarUi:@df2e8e flags=0x2101001}
+    All Connections:
+      ConnectionRecord{f0a46af u0 CR FGSA CAPS ru.bz3x.assistant/.CarUi:@df2e8e flags=0x2101001}
+
+  Connection bindings to services:
+  * ConnectionRecord{f0a46af u0 CR FGSA CAPS ru.bz3x.assistant/.CarUi:@df2e8e flags=0x2101001}
+    binding=AppBindRecord{2f0b5b3 ru.bz3x.assistant/.CarUi:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@df2e8e flags=0x2101001
