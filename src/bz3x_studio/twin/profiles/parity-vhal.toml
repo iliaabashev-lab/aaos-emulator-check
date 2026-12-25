@@ -1,0 +1,33 @@
+# Двойник для сценариев с датчиками машины: скорость, селектор, перегрев, сеть.
+# Образ Google APIs (userdebug), потому что inject-vhal-event закрыт на user-сборках.
+# Канал программы проверяется как непривилегированный: uid 2000, adb root запрещён.
+name = "parity-vhal"
+description = "AAOS 14 (API 34 ext9) userdebug с охраной прав, имитация VHAL, водитель не id 10"
+image = "system-images;android-34-ext9;android-automotive"
+parity_mode = "guarded_userdebug"
+ram_mb = 6144
+cpu_cores = 4
+data_partition_gb = 12
+spare_users_before_driver = 1
+driver_user_name = "TwinDriver"
+remove_gms_for_driver = true
+gms_packages = ["com.google.android.gms", "com.google.android.gsf"]
+vhal_injection = true
+gps_fix_lon = 37.6208
+gps_fix_lat = 55.7539
+adb_server_port = 5038
+console_port = 5556
+
+[[displays]]
+role = "center"
+width_px = 1920
+height_px = 1080
+density_dpi = 160
+source = "synthetic"
+
+[[displays]]
+role = "cluster"
+width_px = 1280
+height_px = 480
+density_dpi = 160
+source = "synthetic"

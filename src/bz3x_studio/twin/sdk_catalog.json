@@ -1,0 +1,303 @@
+{
+  "captured_at": "2026-12-06",
+  "source": "dl.google.com/android/repository/repository2-3.xml и sys-img/android-automotive/sys-img2-4.xml",
+  "packages": [
+    {
+      "sdk_path": "emulator",
+      "revision": "37.3.10",
+      "install_dir": "emulator",
+      "archives": [
+        {
+          "host_os": "linux",
+          "host_arch": "x64",
+          "url": "https://dl.google.com/android/repository/emulator-linux_x64-16970787.zip",
+          "sha1": "5f7314368fc6c05c937f6991bb4106214dc389e7",
+          "size": 350068887
+        },
+        {
+          "host_os": "macosx",
+          "host_arch": "x64",
+          "url": "https://dl.google.com/android/repository/emulator-darwin_x64-16970787.zip",
+          "sha1": "8845fc2dd60325425e3013dd0ed2c50e0beb68c0",
+          "size": 487638528
+        },
+        {
+          "host_os": "macosx",
+          "host_arch": "aarch64",
+          "url": "https://dl.google.com/android/repository/emulator-darwin_aarch64-16970787.zip",
+          "sha1": "3ec739595d44092e835f006d806dd380bc8d6dd7",
+          "size": 420629851
+        },
+        {
+          "host_os": "windows",
+          "host_arch": "x64",
+          "url": "https://dl.google.com/android/repository/emulator-windows_x64-16970787.zip",
+          "sha1": "7599293267e61ce67423f87848ff8219da09258b",
+          "size": 456613348
+        }
+      ]
+    },
+    {
+      "sdk_path": "platform-tools",
+      "revision": "37.0.3",
+      "install_dir": "platform-tools",
+      "archives": [
+        {
+          "host_os": "linux",
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip",
+          "sha1": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
+          "size": 9571024
+        },
+        {
+          "host_os": "macosx",
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+          "sha1": "d48920e2650321710b4d15d3acd9e277d59cd55b",
+          "size": 16597626
+        },
+        {
+          "host_os": "windows",
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip",
+          "sha1": "7fea85bc18d0480bc81d3603952d666f49496e5a",
+          "size": 8188601
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-30;android-automotive-playstore;x86_64",
+      "revision": "2",
+      "install_dir": "system-images/android-30/android-automotive-playstore/x86_64",
+      "api_level": 30,
+      "tag": "android-automotive-playstore",
+      "abi": "x86_64",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-30_r02.zip",
+          "sha1": "7aec48997addb860118a98741458922bdec606c9",
+          "size": 1182802747
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-32;android-automotive-playstore;arm64-v8a",
+      "revision": "2",
+      "install_dir": "system-images/android-32/android-automotive-playstore/arm64-v8a",
+      "api_level": 32,
+      "tag": "android-automotive-playstore",
+      "abi": "arm64-v8a",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/arm64-v8a-32_r02.zip",
+          "sha1": "bf93e7e5142c446a215de93f389127f2ac9faf19",
+          "size": 1039230643
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-32;android-automotive-playstore;x86_64",
+      "revision": "2",
+      "install_dir": "system-images/android-32/android-automotive-playstore/x86_64",
+      "api_level": 32,
+      "tag": "android-automotive-playstore",
+      "abi": "x86_64",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-32_r02.zip",
+          "sha1": "20d773a3c4f7757188e0d8359d2f396bc4f06d42",
+          "size": 1068790902
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-33;android-automotive;arm64-v8a",
+      "revision": "5",
+      "install_dir": "system-images/android-33/android-automotive/arm64-v8a",
+      "api_level": 33,
+      "tag": "android-automotive",
+      "abi": "arm64-v8a",
+      "play_store": false,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/arm64-v8a-33_r05.zip",
+          "sha1": "1350f29ead803659be77949886e4cc0fca543ae3",
+          "size": 1311397288
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-33;android-automotive;x86_64",
+      "revision": "5",
+      "install_dir": "system-images/android-33/android-automotive/x86_64",
+      "api_level": 33,
+      "tag": "android-automotive",
+      "abi": "x86_64",
+      "play_store": false,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-33_r05.zip",
+          "sha1": "4657b6da29ad4273986f3b8fa9b1caac3bb5195f",
+          "size": 1333244962
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-34-ext9;android-automotive-playstore;arm64-v8a",
+      "revision": "5",
+      "install_dir": "system-images/android-34-ext9/android-automotive-playstore/arm64-v8a",
+      "api_level": 34,
+      "tag": "android-automotive-playstore",
+      "abi": "arm64-v8a",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/arm64-v8a-34-ext9_playstore_r05.zip",
+          "sha1": "8cc872c770720ce9123d0e28582b95bd2592364e",
+          "size": 1409599754
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-34-ext9;android-automotive-playstore;x86_64",
+      "revision": "5",
+      "install_dir": "system-images/android-34-ext9/android-automotive-playstore/x86_64",
+      "api_level": 34,
+      "tag": "android-automotive-playstore",
+      "abi": "x86_64",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-34-ext9_playstore_r05.zip",
+          "sha1": "06ed06ff88581d80f4fe6b458fdcfacd2d112e6a",
+          "size": 1451719692
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-34-ext9;android-automotive;arm64-v8a",
+      "revision": "6",
+      "install_dir": "system-images/android-34-ext9/android-automotive/arm64-v8a",
+      "api_level": 34,
+      "tag": "android-automotive",
+      "abi": "arm64-v8a",
+      "play_store": false,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/arm64-v8a-34-ext9_r06.zip",
+          "sha1": "04e35f8719b4c50f8827fb5fb8d530f112c74796",
+          "size": 1337706545
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-34-ext9;android-automotive;x86_64",
+      "revision": "6",
+      "install_dir": "system-images/android-34-ext9/android-automotive/x86_64",
+      "api_level": 34,
+      "tag": "android-automotive",
+      "abi": "x86_64",
+      "play_store": false,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-34-ext9_r06.zip",
+          "sha1": "5d31ff6ef6d522ba3428f0acc41eea6655a4d741",
+          "size": 1367926734
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-35-ext15;android-automotive-playstore;arm64-v8a",
+      "revision": "5",
+      "install_dir": "system-images/android-35-ext15/android-automotive-playstore/arm64-v8a",
+      "api_level": 35,
+      "tag": "android-automotive-playstore",
+      "abi": "arm64-v8a",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/arm64-v8a-35-ext15_playstore_r05.zip",
+          "sha1": "ad02e69e5f8c0e2f9522b75316f52110c3f64f72",
+          "size": 1438068332
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-35-ext15;android-automotive-playstore;x86_64",
+      "revision": "5",
+      "install_dir": "system-images/android-35-ext15/android-automotive-playstore/x86_64",
+      "api_level": 35,
+      "tag": "android-automotive-playstore",
+      "abi": "x86_64",
+      "play_store": true,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-35-ext15_playstore_r05.zip",
+          "sha1": "04d759d02ef847c7c1e400d0b39d8f622f56c71b",
+          "size": 1489457354
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-35-ext15;android-automotive;arm64-v8a",
+      "revision": "5",
+      "install_dir": "system-images/android-35-ext15/android-automotive/arm64-v8a",
+      "api_level": 35,
+      "tag": "android-automotive",
+      "abi": "arm64-v8a",
+      "play_store": false,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/arm64-v8a-35-ext15_r05.zip",
+          "sha1": "101e01db9342c946a9331de8f226a5d3866618ca",
+          "size": 1363608852
+        }
+      ]
+    },
+    {
+      "sdk_path": "system-images;android-35-ext15;android-automotive;x86_64",
+      "revision": "5",
+      "install_dir": "system-images/android-35-ext15/android-automotive/x86_64",
+      "api_level": 35,
+      "tag": "android-automotive",
+      "abi": "x86_64",
+      "play_store": false,
+      "archives": [
+        {
+          "host_os": null,
+          "host_arch": null,
+          "url": "https://dl.google.com/android/repository/sys-img/android-automotive/x86_64-35-ext15_r05.zip",
+          "sha1": "cb469de4ec5c2d531b6ee7a3cabd3acb6ef12505",
+          "size": 1402295686
+        }
+      ]
+    }
+  ]
+}

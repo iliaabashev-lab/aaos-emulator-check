@@ -1,0 +1,27 @@
+# Двойник той же версии Android, что в машине: AAOS 11 (API 30), user-сборка с Google Play.
+# adb без root, ro.debuggable=0, SELinux enforcing. Один экран: приборка bZ3X, скорее всего,
+# работает в QNX и в Android не видна, поэтому модуль 2 здесь, как и в машине, в приборку не пишет.
+# На нём облако прогоняет кнопки 2 и 3 целиком (twin-visit.yml).
+name = "parity-a11"
+description = "AAOS 11 (API 30) user-сборка, как в bZ3X: без root, водитель не id 10, GMS удалён у водителя"
+image = "system-images;android-30;android-automotive-playstore"
+parity_mode = "user_build"
+ram_mb = 6144
+cpu_cores = 4
+data_partition_gb = 12
+spare_users_before_driver = 1
+driver_user_name = "TwinDriver"
+remove_gms_for_driver = true
+gms_packages = ["com.google.android.gms", "com.google.android.gsf", "com.android.vending"]
+vhal_injection = false
+gps_fix_lon = 37.6208
+gps_fix_lat = 55.7539
+adb_server_port = 5040
+console_port = 5558
+
+[[displays]]
+role = "center"
+width_px = 1920
+height_px = 1080
+density_dpi = 160
+source = "synthetic"

@@ -1,0 +1,40 @@
+# Окружения Python (рабочее окружение лежит вне проекта, см. scripts/dev-env.*)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.spec
+
+# Данные программы и клиентов: только в папке данных, никогда в git
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+offline_repo/*
+!offline_repo/manifest.json
+twin-home/
+*.log
+support-bundle-*.zip
+
+# Архивы SDK и образы
+*.zip
+*.img
+*.qcow2
+
+# Системное
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Сборка Android: модели и библиотеки скачивает fetch.sh в CI
+android/.gradle/
+android/app/build/
+android/app/src/main/jniLibs/
+android/app/src/main/assets/models/
+android/app/src/main/assets/espeak-ng-data/
+android/local.properties
+*.jks

@@ -1,0 +1,116 @@
+{
+ "schema_version": "1.0",
+ "name": "Test head unit",
+ "head_unit": {
+  "title": "Головное устройство",
+  "tx_id": "7E0",
+  "rx_id": "7E8"
+ },
+ "buses": {
+  "hs_can": {
+   "title": "HS-CAN 500 кбит/с, контакты 6 и 14",
+   "pins": [6, 14],
+   "elm_protocol": "6",
+   "stn_protocol": null,
+   "stn_baud": null,
+   "stn_only": false
+  },
+  "ms_can": {
+   "title": "MS-CAN, контакты 3 и 11 (только STN)",
+   "pins": [3, 11],
+   "elm_protocol": null,
+   "stn_protocol": "53",
+   "stn_baud": 500000,
+   "stn_only": true
+  }
+ },
+ "bus_order": ["hs_can", "ms_can"],
+ "tester_present_period_s": 2.0,
+ "operations": {
+  "read_vin": {
+   "title": "VIN из ГУ (DID F190)",
+   "request": "22F190",
+   "positive": "62F190",
+   "min_length": 20,
+   "read_only": true,
+   "confirmed": true
+  },
+  "read_mcu_serial": {
+   "title": "Серийный номер MCU ГУ (DID F18C)",
+   "request": "22F18C",
+   "positive": "62F18C",
+   "min_length": 23,
+   "read_only": true,
+   "confirmed": true
+  },
+  "read_dtc": {
+   "title": "Коды неисправностей ГУ по маске FF",
+   "request": "1902FF",
+   "positive": "5902",
+   "min_length": 3,
+   "read_only": true,
+   "confirmed": true
+  },
+  "clear_dtc": {
+   "title": "Стереть коды неисправностей ГУ",
+   "request": "14FFFFFF",
+   "positive": "54",
+   "min_length": 1,
+   "read_only": false,
+   "confirmed": true
+  },
+  "session_extended": {
+   "title": "Расширенная диагностическая сессия",
+   "request": "1003",
+   "positive": "5003",
+   "min_length": 2,
+   "read_only": false,
+   "confirmed": true
+  },
+  "session_default": {
+   "title": "Обычная сессия",
+   "request": "1001",
+   "positive": "5001",
+   "min_length": 2,
+   "read_only": false,
+   "confirmed": true
+  },
+  "tester_present": {
+   "title": "TesterPresent без ответа",
+   "request": "3E80",
+   "positive": "7E00",
+   "min_length": 2,
+   "read_only": true,
+   "confirmed": true
+  },
+  "routine_usb": {
+   "title": "Служебная процедура ГУ FF01: USB-отладка",
+   "request": "3101FF01",
+   "positive": "7101FF01",
+   "min_length": 4,
+   "read_only": false,
+   "confirmed": true,
+   "timeout_hex": "FF"
+  },
+  "ecu_reset": {
+   "title": "Аппаратный сброс ГУ",
+   "request": "1101",
+   "positive": "5101",
+   "min_length": 2,
+   "read_only": false,
+   "confirmed": true
+  }
+ },
+ "procedures": {
+  "prepare_usb_service": {
+   "title": "Включить USB-отладку ГУ",
+   "steps": ["session_extended", "routine_usb"],
+   "pause_after_s": 3.0
+  },
+  "ecu_hard_reset": {
+   "title": "Перезапуск ГУ аппаратным сбросом",
+   "steps": ["session_extended", "ecu_reset"],
+   "pause_after_s": 25.0
+  }
+ }
+}

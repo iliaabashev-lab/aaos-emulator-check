@@ -1,0 +1,465 @@
+name: twin-visit
+
+# Полный визит на двойнике той же версии Android, что в машине (AAOS 11, API 30, user-сборка):
+# кнопка 2, визит с настоящим приложением Тои, проверка того, что записалось и работает,
+# повторное нажатие, снова кнопка 2 и откат всех прогонов с проверкой, что всё вернулось.
+# Ветка twin-run: визит и откат делает АВТОПИЛОТ-ELS27 (адаптер модельный, Android и adb настоящие).
+# Ветка twin-run3: то же кнопкой 3-ЗАПИСЬ, запасной путь без ELS27. Итоги: twin-log и twin-log3.
+# Ключ облака здесь случайный пробный: настоящий ключ в облако не попадает.
+on:
+  workflow_dispatch:
+  # Ветка, а не тег: APK двойника подписан разовым ключом, а сборка по тегу без постоянного ключа запрещена.
+  push:
+    branches: ['twin-run', 'twin-run3']
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    uses: ./.github/workflows/toy-android.yml
+    with:
+      abis: arm64-v8a,x86_64
+      artifact: toy-apk-twin
+
+  visit:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    env:
+      PROFILE: parity-a11
+      VIN: LTWNA0009S0000001
+      PKG: ru.bz3x.assistant
+      KB: helium314.keyboard
+      KB_IME: helium314.keyboard/.latin.LatinIME
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Машина GitHub и KVM
+        run: |
+          echo "процессоров: $(nproc)"; free -m; df -h /
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Место и папки
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+          toml="src/bz3x_studio/twin/profiles/$PROFILE.toml"
+          port=$(sed -n 's/^adb_server_port = //p' "$toml")
+          {
+            echo "BZ3X_TWIN_HOME=$RUNNER_TEMP/bz3x-twin"
+            echo "BZ3X_STUDIO_HOME=$RUNNER_TEMP/bz3x-data"
+            echo "BZ3X_BUNDLE=$RUNNER_TEMP/bundle"
+            echo "ADB_PORT=$port"
+            echo "SERIAL=emulator-$(sed -n 's/^console_port = //p' "$toml")"
+            echo "ADB=$RUNNER_TEMP/bz3x-twin/sdk/platform-tools/adb"
+            echo "OUT=$RUNNER_TEMP/bz3x-data/logs"
+          } >> "$GITHUB_ENV"
+          serial="emulator-$(sed -n 's/^console_port = //p' "$toml")"
+          if [ "$GITHUB_REF_NAME" = twin-run3 ]; then
+            visit="bz3x-studio run --allow-emulator --yes"
+          else
+            visit="python .github/scripts/autopilot_twin.py --vin $VIN"
+          fi
+          echo "VISIT=$visit --serial $serial --adb-port $port --operator ci" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/bz3x-data/logs" "$RUNNER_TEMP/bundle/config" "$RUNNER_TEMP/bundle/offline_repo"
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.12.21"
+
+      - run: uv sync --locked
+
+      - name: Кэш закреплённых архивов SDK
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/bz3x-twin/cache
+          key: sdk-${{ runner.os }}-parity-a11-${{ hashFiles('src/bz3x_studio/twin/sdk_catalog.json') }}
+
+      - name: SDK
+        run: uv run --no-sync bz3x-studio twin sdk-install --profile "$PROFILE"
+
+      - name: Запуск двойника
+        run: >
+          uv run --no-sync bz3x-studio twin up --profile "$PROFILE"
+          --headless --gpu swiftshader_indirect --ram-mb 4096 --boot-timeout 1800
+
+      - name: Профиль водителя
+        run: uv run --no-sync bz3x-studio twin provision --profile "$PROFILE"
+
+      - name: Проверка Production-Parity
+        continue-on-error: true
+        run: uv run --no-sync bz3x-studio twin parity --profile "$PROFILE" --json "$OUT/parity.json"
+
+      - name: APK Тои из сборки apk (кэш Actions)
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/apk
+          key: toy-apk-twin-${{ github.run_id }}
+          fail-on-cache-miss: true
+
+      - name: Папка переноса двойника (каталог, пробный ключ, ответы оператора)
+        run: |
+          # Кнопка 1 кладёт adb в runtime/<платформа>/sdk/platform-tools: здесь тот же закреплённый adb из SDK двойника.
+          mkdir -p "$BZ3X_BUNDLE/runtime/linux-x86_64/sdk"
+          cp -a "$RUNNER_TEMP/bz3x-twin/sdk/platform-tools" "$BZ3X_BUNDLE/runtime/linux-x86_64/sdk/"
+          "$BZ3X_BUNDLE/runtime/linux-x86_64/sdk/platform-tools/adb" version | head -1
+          openssl rand -hex 32 > "$BZ3X_BUNDLE/config/toy-token.txt"
+          uv run --no-sync bz3x-studio apps add "$RUNNER_TEMP/apk/$PKG.apk" --assistant
+          # Клавиатура с русской раскладкой, как в папке переноса: HeliBoard 4.2, SHA-256 из релиза.
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/heliboard.apk" \
+            https://github.com/HeliBorg/HeliBoard/releases/download/v4.2/HeliBoard_4.2-release.apk
+          echo "69b2b2fb349934371b1ed2d3569541cc0bda987f8aaf5eb5f5b157961f76de86  $RUNNER_TEMP/heliboard.apk" | sha256sum -c -
+          uv run --no-sync bz3x-studio apps add "$RUNNER_TEMP/heliboard.apk"
+          uv run --no-sync bz3x-studio apps list
+          uv run --no-sync bz3x-studio registry add-vehicle --vin "$VIN" --model "Twin AAOS 11" --year 2025
+          cat > "$RUNNER_TEMP/answers.json" <<'EOF'
+          {"operator": "ci", "ready": true, "voltage_12v": 13.8, "seat_memory_ok": true,
+           "face_id_ok": true, "keys_ok": true, "ota_auto_update_off": true, "no_pending_update": true}
+          EOF
+          D() { timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" shell "$@" | tr -d '\r'; }
+          U=$(D am get-current-user)
+          echo "DRIVER=$U" >> "$GITHUB_ENV"
+          echo "водитель: $U"
+          D getprop ro.build.fingerprint
+          D getprop ro.product.cpu.abilist
+          D settings --user "$U" get system system_locales | tee "$OUT/locales-before.txt"
+          D settings --user "$U" get secure enabled_accessibility_services | tee "$OUT/a11y-before.txt"
+          D settings --user "$U" get secure default_input_method | tee "$OUT/ime-before.txt"
+          D ime list -s --user "$U" | tee "$OUT/imes-before.txt"
+          D am get-config | tee "$OUT/config-before.txt"
+
+      - name: Кнопка 2 (Фаза 0, только чтение)
+        run: >
+          uv run --no-sync bz3x-studio car check --allow-emulator --serial "$SERIAL"
+          --adb-port "$ADB_PORT" --wait 120 --answers "$RUNNER_TEMP/answers.json"
+
+      - name: Визит (модули 1–4, перезагрузка, проверка)
+        run: |
+          set +e
+          uv run --no-sync $VISIT --wait 300 --answers "$RUNNER_TEMP/answers.json" 2>&1 | tee "$OUT/run-1.txt"
+          code=${PIPESTATUS[0]}
+          echo "код выхода: $code"
+          case "$VISIT" in
+            python*) grep -q "Кабель USB: 1 МБ туда и обратно, SHA-256 совпала" "$OUT/run-1.txt" \
+              || { echo "автопилот не проверил кабель"; exit 1; } ;;
+          esac
+          # 0: всё записано и пережило перезагрузку. 1 (записано не всё) тоже провал визита.
+          [ "$code" -eq 0 ] || exit 1
+          bash .github/scripts/wait_driver.sh
+
+      - name: Что записалось и работает ли Той
+        run: |
+          D() { timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" shell "$@" | tr -d '\r'; }
+          fail=0
+          check() { if eval "$2"; then echo "ДА  $1"; else echo "НЕТ $1"; fail=1; fi; }
+          U="$DRIVER"
+          D am get-config | tee "$OUT/config-after.txt"
+          check "язык экрана русский (am get-config)" 'grep -q "ru-rRU" "$OUT/config-after.txt"'
+          check "Той установлен у водителя" 'D pm list packages --user "$U" "$PKG" | grep -qx "package:$PKG"'
+          check "клавиатура HeliBoard установлена у водителя" 'D pm list packages --user "$U" "$KB" | grep -qx "package:$KB"'
+          check "HeliBoard включена (ime list -s)" 'D ime list -s --user "$U" | grep -qx "$KB_IME"'
+          check "HeliBoard клавиатура по умолчанию" '[ "$(D settings --user "$U" get secure default_input_method)" = "$KB_IME" ]'
+          check "система переключилась на HeliBoard (dumpsys input_method)" 'D dumpsys input_method | grep -q "mCurMethodId=$KB_IME"'
+          imes_kept() {
+            now=$(D ime list -s --user "$U")
+            for i in $(cat "$OUT/imes-before.txt"); do printf '%s\n' "$now" | grep -qxF "$i" || return 1; done
+          }
+          check "прежние клавиатуры остались включены" imes_kept
+          check "служба кнопок CarUi включена" 'D settings --user "$U" get secure enabled_accessibility_services | grep -q "$PKG/"'
+          check "чужие службы спецвозможностей сохранены" \
+            'b=$(cat "$OUT/a11y-before.txt"); [ "$b" = "null" ] || [ -z "$b" ] || D settings --user "$U" get secure enabled_accessibility_services | grep -qF "$b"'
+          check "служба CarUi подключена системой" 'D dumpsys accessibility | grep "$PKG" >/dev/null'
+          # Папку приложения водителя Android 11 не даёт читать adb, а экран состояния Тои
+          # uiautomator не снимает (он обновляется каждые 0,7 с). Той отвечает сам на am broadcast:
+          # SHA-256 ключа облака и те же галочки, что на экране. Проверка идёт после перезагрузки.
+          KEY_SHA=$(tr -d '\r\n ' < "$BZ3X_BUNDLE/config/toy-token.txt" | sha256sum | cut -d' ' -f1)
+          D am broadcast --user "$U" -f 32 -n "$PKG/.StatusReceiver" | tee "$OUT/toy-status.txt"
+          check "Той сам говорит: ключ облака принят" 'grep -q "sha=$KEY_SHA" "$OUT/toy-status.txt"'
+          check "Той сам говорит: микрофон" 'grep -q "mic=1" "$OUT/toy-status.txt"'
+          check "Той сам говорит: кнопка поверх экрана" 'grep -q "overlay=1" "$OUT/toy-status.txt"'
+          check "Той сам говорит: кнопки машины (спецвозможности)" 'grep -q "carui=1" "$OUT/toy-status.txt"'
+          check "процесс Тои работает" 'D pidof "$PKG" | grep -q "[0-9]"'
+          echo "ждём 90 с: не падает ли Той после запуска"
+          sleep 90
+          check "процесс Тои работает через 90 с" 'D pidof "$PKG" | grep -q "[0-9]"'
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" logcat -d -b crash > "$OUT/crash-after-run.txt" 2>&1 || true
+          check "падений Тои нет (буфер crash)" '! grep -q "$PKG" "$OUT/crash-after-run.txt"'
+          check "кнопка 3 сверила падения приложений" 'grep -q "ничего не падало (журнал crash Android)" "$OUT/run-1.txt"'
+          D dumpsys activity services "$PKG" > "$OUT/toy-services.txt" || true
+          check "служба голоса запущена" 'grep -q "VoiceService" "$OUT/toy-services.txt"'
+          # На bZ3X заводская служба останавливает чужие приложения, оставшиеся в недавних окнах. После запуска
+          # магнитолы Той на секунду открывал свой экран: его задачи в списке быть не должно.
+          check "после запуска машины Той не остался в недавних окнах" '! D dumpsys activity recents | grep -F "$PKG" | grep "Recent #" | tee /dev/stderr | grep -q .'
+          # Клавиатура на экране: поиск в Настройках, его поле ввода получает фокус.
+          # Каждый этап пишет в журнал, что увидел. Впервые прошла в прогоне №18.
+          ui_tap() {
+            D uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1 \
+              || { sleep 3; D uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; } \
+              || { echo "  клавиатура: uiautomator не снял экран"; return 1; }
+            D cat /data/local/tmp/ui.xml > "$OUT/ui-$2.xml"
+            xy=$(python3 "$GITHUB_WORKSPACE/.github/scripts/ui_find.py" "$OUT/ui-$2.xml" "$1" 2>&1) \
+              || { echo "  клавиатура: $xy"; return 1; }
+            echo "  клавиатура: нажимаю /$1/ в точке $xy"
+            D input tap $xy
+          }
+          ime_shown() {
+            D dumpsys input_method > "$OUT/ime-shown.txt"
+            grep -E "mInputShown|mCurMethodId|mCurFocusedWindowClient|mServedView=" "$OUT/ime-shown.txt" \
+              | head -6 | sed 's/^ */  клавиатура: /'
+            grep -q "mInputShown=true" "$OUT/ime-shown.txt" && grep -q "mCurMethodId=$KB_IME" "$OUT/ime-shown.txt"
+          }
+          kb_on_screen() {
+            D am start --user "$U" -W -a android.settings.SETTINGS > /dev/null \
+              || { echo "  клавиатура: Настройки не открылись"; return 1; }
+            sleep 4
+            # Кнопка поиска на панели Car UI; «search» в id есть и у скрытой строки поиска.
+            ui_tap "toolbar_menu_item_icon_container" settings || ui_tap "Поиск|Search" settings || return 1
+            sleep 4
+            ime_shown && return 0
+            ui_tap "EditText" search || return 1
+            sleep 4
+            ime_shown
+          }
+          if kb_on_screen; then
+            timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" exec-out screencap -p > "$OUT/keyboard-on-screen.png" || true
+            echo "ДА  HeliBoard открывается на экране (поле поиска в Настройках)"
+          else
+            echo "НЕТ HeliBoard открывается на экране (поле поиска в Настройках): см. ime-shown.txt, ui-*.xml"
+            fail=1
+          fi
+          D input keyevent KEYCODE_BACK > /dev/null || true
+          D input keyevent KEYCODE_HOME > /dev/null || true
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" exec-out screencap -p > "$OUT/screen-after-run.png" || true
+          exit $fail
+
+      - name: Визит повторно (ничего не пишет, перезагрузка не нужна)
+        run: |
+          set +e
+          uv run --no-sync $VISIT --wait 120 --answers "$RUNNER_TEMP/answers.json" 2>&1 | tee "$OUT/run-2.txt"
+          code=${PIPESTATUS[0]}
+          echo "код выхода: $code"
+          [ "$code" -le 1 ] || exit 1
+          grep -q "не нужна" "$OUT/run-2.txt" || { echo "повторное нажатие что-то записало"; exit 1; }
+          bash .github/scripts/wait_driver.sh
+
+      - name: Кнопка 2 повторно (забирает журнал Тои)
+        run: |
+          uv run --no-sync bz3x-studio car check --allow-emulator --serial "$SERIAL" \
+            --adb-port "$ADB_PORT" --wait 120 --answers "$RUNNER_TEMP/answers.json" | tee "$OUT/check-2.txt"
+          log=$(find "$BZ3X_STUDIO_HOME/vehicles" -path "*/toy/*" -type f | sort | tail -1)
+          [ -n "$log" ] || { echo "журнал Тои не забран"; exit 1; }
+          echo "журнал Тои: $log"; tail -40 "$log"
+
+      - name: Выключатель Тои (переключатель на экране Той, перезагрузка)
+        run: |
+          D() { timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" shell "$@" | tr -d '\r'; }
+          fail=0
+          check() { if eval "$2"; then echo "ДА  $1"; else echo "НЕТ $1"; fail=1; fi; }
+          U="$DRIVER"
+          status() { D am broadcast --user "$U" -f 32 -n "$PKG/.StatusReceiver"; }
+          # Служба голоса держит микрофон, кнопку поверх экрана и уведомление: нет службы — нет и их.
+          voice() { D dumpsys activity services "$PKG" | grep -q "VoiceService"; }
+          # Водитель открывает экран Той и нажимает «Той включён», как пальцем.
+          press() {
+            D am start --user "$U" -W -n "$PKG/.MainActivity" > /dev/null || return 1
+            sleep 4
+            D uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1 \
+              || { sleep 3; D uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; } \
+              || { echo "  uiautomator не снял экран Той"; return 1; }
+            D cat /data/local/tmp/ui.xml > "$OUT/ui-toy-$1.xml"
+            xy=$(python3 "$GITHUB_WORKSPACE/.github/scripts/ui_find.py" "$OUT/ui-toy-$1.xml" "Switch.*Той включён") \
+              || { echo "  $xy"; return 1; }
+            echo "  нажимаю «Той включён» в точке $xy"
+            D input tap $xy
+            sleep 5
+          }
+          check "до выключения служба голоса работает" voice
+          check "переключатель нажат (выключить)" 'press off'
+          status | tee "$OUT/toy-status-off.txt"
+          check "Той сам говорит: выключен (on=0)" 'grep -q "on=0" "$OUT/toy-status-off.txt"'
+          check "служба голоса остановлена" '! voice'
+          # Перевод экрана должен работать и при выключенном голосе. Экран магнитолы здесь переводится
+          # на китайский, как в машине с китайской прошивкой, и открываются Настройки.
+          D settings --user "$U" get system system_locales > "$OUT/locales-ru.txt"
+          D settings --user "$U" put system system_locales zh-CN
+          # После перезагрузки выключенный Той не стартует сам.
+          "$ADB" -P "$ADB_PORT" -s "$SERIAL" reboot
+          timeout 300 "$ADB" -P "$ADB_PORT" -s "$SERIAL" wait-for-device
+          for i in $(seq 1 120); do [ "$(D getprop sys.boot_completed)" = 1 ] && break; sleep 2; done
+          for i in $(seq 1 45); do [ "$(D am get-current-user)" = "$U" ] && break; sleep 2; done
+          [ "$(D am get-current-user)" = "$U" ] || D am switch-user "$U"
+          for i in $(seq 1 60); do D dumpsys user | grep -A3 "UserInfo{$U:" | grep -q RUNNING_UNLOCKED && break; sleep 2; done
+          echo "водитель на экране: $(D am get-current-user); жду 60 с, не запустится ли Той сам"
+          sleep 60
+          check "после перезагрузки служба голоса не запущена" '! voice'
+          D am get-config | grep -m1 config: || true
+          D am start --user "$U" -W -a android.settings.SETTINGS > /dev/null || true
+          sleep 12
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" exec-out screencap -p > "$OUT/screen-ru.png" || true
+          status | tee "$OUT/toy-screen-ru.txt"
+          check "перевод экрана включён (ru=1)" 'grep -q "ru=1" "$OUT/toy-screen-ru.txt"'
+          check "китайские надписи закрыты русскими (labels>0)" 'grep -Eq "labels=[1-9]" "$OUT/toy-screen-ru.txt"'
+          D input swipe 500 600 500 250 400; sleep 5
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" exec-out screencap -p > "$OUT/screen-ru-scroll.png" || true
+          D dumpsys cpuinfo | grep "$PKG" || true
+          # uiautomator отключает другие службы спецвозможностей на время снимка: перевод должен вернуться.
+          D uiautomator dump /data/local/tmp/zh.xml > /dev/null 2>&1 || true
+          D cat /data/local/tmp/zh.xml > "$OUT/ui-zh.xml" || true
+          sleep 8
+          status | tee "$OUT/toy-screen-ru-2.txt"
+          check "после снимка uiautomator перевод вернулся" 'grep -Eq "labels=[1-9]" "$OUT/toy-screen-ru-2.txt"'
+          D am start --user "$U" -W -n "$PKG/.MeterActivity" > /dev/null || true
+          sleep 4
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" exec-out screencap -p > "$OUT/screen-meter.png" || true
+          status | tee "$OUT/toy-screen-meter.txt"
+          check "в списке приборки остались иероглифы (labels=0)" 'grep -q "labels=0" "$OUT/toy-screen-meter.txt"'
+          # Как заводская служба bZ3X: водитель открыл Той и список приборки, ушёл на другой экран, и все чужие
+          # приложения из недавних окон, кроме видимого, принудительно остановлены. Перевод должен уцелеть.
+          D am start --user "$U" -W -n "$PKG/.MainActivity" > /dev/null || true
+          sleep 3
+          D input keyevent KEYCODE_HOME > /dev/null || true
+          sleep 2
+          D am start --user "$U" -W -a android.settings.SETTINGS > /dev/null || true
+          sleep 12
+          D dumpsys activity recents > "$OUT/recents.txt"
+          grep "Recent #" "$OUT/recents.txt" | cut -c1-160 || true
+          check "после ухода с экранов Той не остался в недавних окнах" '! grep "Recent #" "$OUT/recents.txt" | grep -qF "$PKG"'
+          for p in $(grep "Recent #" "$OUT/recents.txt" | grep -oE "[: ][a-z0-9_]+(\.[A-Za-z0-9_]+)+" | tr -d ': ' | sort -u); do
+            case "$p" in com.android.*|android*) ;; *) echo "  заводская служба остановила бы $p"; D am force-stop --user "$U" "$p";; esac
+          done
+          sleep 3
+          status | tee "$OUT/toy-screen-kept.txt"
+          check "перевод пережил заводскую чистку окон (labels>0)" 'grep -Eq "carui=1.*labels=[1-9]" "$OUT/toy-screen-kept.txt"'
+          D settings --user "$U" put system system_locales "$(cat "$OUT/locales-ru.txt")"
+          status | tee "$OUT/toy-status-boot.txt"
+          check "после перезагрузки Той выключен (on=0)" 'grep -q "on=0" "$OUT/toy-status-boot.txt"'
+          check "переключатель нажат (включить)" 'press on'
+          sleep 10
+          status | tee "$OUT/toy-status-on.txt"
+          check "Той сам говорит: включён (on=1)" 'grep -q "on=1" "$OUT/toy-status-on.txt"'
+          check "служба голоса снова работает" voice
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" logcat -d -b crash > "$OUT/crash-switch.txt" 2>&1 || true
+          check "падений Тои нет (буфер crash)" '! grep -q "$PKG" "$OUT/crash-switch.txt"'
+          exit $fail
+
+      - name: Кнопка ОТКАТ (все прогоны одним нажатием, перезагрузка)
+        run: |
+          uv run --no-sync bz3x-studio loc status | tee "$OUT/status.txt"
+          grep -q '^Прогон ' "$OUT/status.txt" || { echo "прогонов нет"; exit 1; }
+          set +e
+          uv run --no-sync $VISIT --undo --wait 300 2>&1 | tee "$OUT/undo-1.txt"
+          code=${PIPESTATUS[0]}
+          echo "код выхода отката: $code"
+          [ "$code" -eq 0 ] || exit 1
+          grep -q "ИТОГ: машина возвращена в состояние до программы." "$OUT/undo-1.txt" || exit 1
+          grep -q "Перезагрузка: выполнена" "$OUT/undo-1.txt" || exit 1
+          bash .github/scripts/wait_driver.sh
+          uv run --no-sync bz3x-studio loc status | tee "$OUT/status-after.txt"
+          if grep -E '^  [0-9]+\. (записан|проверен|пишется|откатывается) ' "$OUT/status-after.txt"; then
+            echo "после отката остались невозвращённые шаги"; exit 1
+          fi
+          # Второе нажатие: откатывать нечего, магнитола не перезагружается.
+          uv run --no-sync $VISIT --undo --wait 120 2>&1 | tee "$OUT/undo-2.txt"
+          code=${PIPESTATUS[0]}
+          [ "$code" -eq 0 ] && grep -q "Откатывать нечего" "$OUT/undo-2.txt" || exit 1
+          bash .github/scripts/wait_driver.sh
+
+      - name: Всё ли вернулось
+        run: |
+          D() { timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" shell "$@" | tr -d '\r'; }
+          fail=0
+          check() { if eval "$2"; then echo "ДА  $1"; else echo "НЕТ $1"; fail=1; fi; }
+          U="$DRIVER"
+          check "Тои у водителя нет" '! D pm list packages --user "$U" "$PKG" | grep -qx "package:$PKG"'
+          check "HeliBoard у водителя нет" '! D pm list packages --user "$U" "$KB" | grep -qx "package:$KB"'
+          # Как со спецвозможностями: Android сам выбирает клавиатуру новому водителю, иногда
+          # после снимка «до визита». Проверка: HeliBoard нигде нет, клавиатура по умолчанию есть.
+          check "клавиатура по умолчанию не HeliBoard и не пустая" 'v=$(D settings --user "$U" get secure default_input_method); echo "    до визита: $(cat "$OUT/ime-before.txt"); после отката: $v"; [ -n "$v" ] && [ "$v" != null ] && [ "${v%%/*}" != "$KB" ]'
+          check "HeliBoard нет в списке клавиатур" '! D settings --user "$U" get secure enabled_input_methods | grep -q "$KB/"'
+          check "языки как до визита" '[ "$(D settings --user "$U" get system system_locales)" = "$(cat "$OUT/locales-before.txt")" ]'
+          # Android сам вписывает свои службы (CarSafety, Rotary) в настройку нового водителя,
+          # иногда уже после снимка «до визита» (прогон 13: до визита null). Программа
+          # возвращает значение, которое было перед её записью, поэтому проверка такая:
+          # службы Тои нет, а всё, что стояло до визита, на месте.
+          a11y_ok() {
+            a=$(D settings --user "$U" get secure enabled_accessibility_services)
+            b=$(cat "$OUT/a11y-before.txt")
+            echo "    до визита: $b; после отката: $a"
+            case ":$a:" in *":$PKG/"*) return 1 ;; esac
+            if [ "$b" = "null" ] || [ -z "$b" ]; then return 0; fi
+            for s in $(printf '%s' "$b" | tr ':' ' '); do
+              printf '%s\n' "$a" | tr ':' '\n' | grep -qxF "$s" || return 1
+            done
+          }
+          check "спецвозможности: службы Тои нет, прежние на месте" a11y_ok
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" logcat -d -b crash > "$OUT/crash-final.txt" 2>&1 || true
+          exit $fail
+
+      - name: Разбор настоящего падения Android (orchestrator/crashes.py)
+        run: |
+          D() { timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" shell "$@" | tr -d '\r'; }
+          D am start --user "$DRIVER" -W -a android.settings.SETTINGS > /dev/null || true
+          sleep 5
+          D am crash --user "$DRIVER" com.android.car.settings || true
+          sleep 5
+          timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" logcat -b crash -d > "$OUT/crash-real.txt" 2>&1
+          head -5 "$OUT/crash-real.txt"
+          uv run --no-sync python - "$OUT/crash-real.txt" <<'PY'
+          import sys
+          from pathlib import Path
+
+          from bz3x_studio.orchestrator.crashes import parse_crashes
+
+          found = parse_crashes(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace"))
+          for crash in found.values():
+              print("падение:", crash.text())
+          sys.exit(0 if "com.android.car.settings" in found else "падение настроек не найдено")
+          PY
+
+      - name: Снимок экрана и журнал Android
+        if: always()
+        run: |
+          if [ -x "$ADB" ]; then
+            timeout 60 "$ADB" -P "$ADB_PORT" -s "$SERIAL" exec-out screencap -p > "$OUT/screen-final.png" || true
+            timeout 120 "$ADB" -P "$ADB_PORT" -s "$SERIAL" logcat -d > "$OUT/logcat.txt" 2>&1 || true
+          fi
+
+      - name: Итог в ветку twin-log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tl" && cd "$RUNNER_TEMP/tl"
+          echo "$RESULT $GITHUB_SHA" > result.txt
+          cp "$OUT"/*.png "$OUT"/*.txt "$OUT"/ui-zh.xml . 2>/dev/null || true
+          grep -E "Toy|AndroidRuntime" logcat.txt | tail -400 > toy-logcat.txt || true
+          rm -f logcat.txt; find . -size +5M -delete
+          git init -q -b x . && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "twin $RESULT"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/twin-log${GITHUB_REF_NAME#twin-run}"
+
+      - name: Остановка
+        if: always()
+        run: uv run --no-sync bz3x-studio twin down --profile "$PROFILE" || true
+
+      - name: Отчёты и журналы
+        if: always()
+        # Итог визита решают шаги выше; если место под артефакты занято, журналы
+        # не выгрузятся, но прогон от этого не краснеет.
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: twin-visit
+          path: |
+            ${{ runner.temp }}/bz3x-data/logs/
+            ${{ runner.temp }}/bz3x-data/vehicles/
+          if-no-files-found: warn
+          retention-days: 7

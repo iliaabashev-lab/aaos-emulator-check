@@ -1,0 +1,157 @@
+name: toy-android
+
+# Сборка приложения ассистента ru.bz3x.assistant. На основном ПК Gradle не запускается (8 ГБ памяти),
+# поэтому APK собирается здесь. Сборка по ветке проверяет APK и выгружает его в артефакт, если
+# есть место. Выпуск для папки переноса (тег toy-v*) делает toy-release.yml: он вызывает эту
+# сборку и кладёт APK в ветку toy-apk, которая от места под артефакты не зависит.
+on:
+  # Двойник (twin-visit.yml) собирает себе ту же программу с библиотекой под x86_64,
+  # выпуск (toy-release.yml) под arm64-v8a.
+  workflow_call:
+    inputs:
+      abis:
+        type: string
+        default: arm64-v8a
+      # Ключ кэша Actions, через который APK уходит вызвавшему workflow (вместо артефакта).
+      artifact:
+        type: string
+        default: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TOY_ABIS: ${{ inputs.abis || 'arm64-v8a' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      # До моделей и подписи: ошибка в коде или словаре видна за пару минут.
+      - name: Тесты словаря перевода экрана
+        working-directory: android
+        run: gradle --no-daemon testReleaseUnitTest
+
+      - name: Библиотека sherpa-onnx и модели
+        run: bash android/fetch.sh
+
+      - name: Сборка APK
+        working-directory: android
+        env:
+          # Постоянный ключ подписи (секреты репозитория): keystore в base64, пароль, при желании
+          # имя и пароль ключа. Android ставит новую версию поверх старой только с тем же ключом.
+          KEYSTORE_B64: ${{ secrets.TOY_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.TOY_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.TOY_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.TOY_KEY_PASS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
+            # Пробелы и переводы строк при вставке в форму секрета не ломают ключ.
+            B64=$(printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]')
+            PASS=$(printf '%s' "$KEYSTORE_PASS" | tr -d '\r\n')
+            # О секретах в журнал идут только длины и признак начала «MII» (у base64 от PKCS12).
+            MII=$([ "${B64:0:3}" = MII ] && echo да || echo нет)
+            if ! printf '%s' "$B64" | base64 -d > "$RUNNER_TEMP/toy.jks" 2>/dev/null; then
+              echo "::error::TOY_KEYSTORE_B64 не base64 (длина ${#B64} знаков, начало MII: $MII): вставьте содержимое TOY_KEYSTORE_B64.txt целиком."
+              exit 1
+            fi
+            export TOY_KEYSTORE="$RUNNER_TEMP/toy.jks" TOY_KEYSTORE_PASS="$PASS"
+            export TOY_KEY_ALIAS="${KEY_ALIAS:-toy}" TOY_KEY_PASS="${KEY_PASS:-$PASS}"
+            # Ключ проверяется до Gradle: иначе сбой виден только как исключение упаковки APK.
+            if ! keytool -list -keystore "$TOY_KEYSTORE" -storetype PKCS12 -storepass "$PASS" -alias "$TOY_KEY_ALIAS" > "$RUNNER_TEMP/keytool.txt" 2>&1; then
+              SIZE=$(stat -c%s "$TOY_KEYSTORE"); HEAD=$(head -c 2 "$TOY_KEYSTORE" | od -An -tx1 | tr -d ' ')
+              echo "Хранилище: ${SIZE} байт, начало ${HEAD} (у PKCS12 30 82), TOY_KEYSTORE_B64 ${#B64} знаков, начало MII: $MII, пароль ${#PASS} знаков."
+              sed 's/^/keytool: /' "$RUNNER_TEMP/keytool.txt" | head -3
+              echo "::error::Постоянный ключ подписи не читается: в TOY_KEYSTORE_B64 должно быть содержимое TOY_KEYSTORE_B64.txt (около 5700 знаков, начало MII), в TOY_KEYSTORE_PASS содержимое TOY_KEYSTORE_PASS.txt."
+              rm -f "$TOY_KEYSTORE"
+              exit 1
+            fi
+            echo "Подпись постоянным ключом из секретов репозитория (alias $TOY_KEY_ALIAS)."
+          else
+            if [ "$GITHUB_REF_TYPE" = tag ]; then
+              echo "::error::Релиз $GITHUB_REF_NAME без постоянного ключа подписи запрещён: APK с разовым ключом не встанет поверх уже установленного Тоя. Добавьте секреты TOY_KEYSTORE_B64 и TOY_KEYSTORE_PASS."
+              exit 1
+            fi
+            echo "::warning::Секретов TOY_KEYSTORE_B64 и TOY_KEYSTORE_PASS нет: APK подписан разовым ключом. Поверх Тоя с другой подписью он не встанет (INSTALL_FAILED_UPDATE_INCOMPATIBLE): старую версию придётся удалить вместе с её настройками."
+            # Разовый ключ живёт только в этой сборке: в репозиторий и секреты он не попадает.
+            P=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/toy.jks" -alias toy -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Toy, O=bz3x"
+            export TOY_KEYSTORE="$RUNNER_TEMP/toy.jks" TOY_KEYSTORE_PASS="$P"
+          fi
+          gradle --no-daemon --stacktrace assembleRelease
+          rm -f "$RUNNER_TEMP/toy.jks"
+
+      - name: Проверка APK
+        working-directory: android/app/build/outputs/apk/release
+        run: |
+          ls -la
+          APK=$(ls *.apk | head -1)
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK" | head -5
+          "$BT/aapt2" dump badging "$APK" | tee "$RUNNER_TEMP/badging.txt" | grep -E "package:|sdkVersion|targetSdkVersion|native-code|uses-library"
+          grep -q "versionCode='12' versionName='1.0.12'" "$RUNNER_TEMP/badging.txt" || { echo "::error::версия APK не 12 / 1.0.12"; exit 1; }
+          "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$APK" > "$RUNNER_TEMP/manifest.txt"
+          grep -E "foregroundServiceType|NavListener|ClusterActivity|BOOT_COMPLETED|ConfigReceiver|directBootAware" "$RUNNER_TEMP/manifest.txt" | head -20
+          # ConfigReceiver принимает ключ облака: без права DUMP его мог бы вызвать кто угодно.
+          python3 - "$RUNNER_TEMP/manifest.txt" <<'EOF'
+          import re, sys
+          text = open(sys.argv[1], encoding="utf-8").read()
+          blocks = re.split(r"\n\s*E: ", text)
+          def block(name):
+              return next((b for b in blocks if b.startswith("receiver") and name in b), "")
+          config, boot = block(".ConfigReceiver"), block(".BootReceiver")
+          problems = []
+          if "android.permission.DUMP" not in config:
+              problems.append("ConfigReceiver без права DUMP")
+          if not re.search(r"directBootAware\([^)]*\)=(true|\(type 0x12\)0xffffffff)", boot):
+              problems.append("BootReceiver без directBootAware")
+          for problem in problems:
+              print(f"::error::{problem}")
+          sys.exit(1 if problems else 0)
+          EOF
+          mv "$APK" ru.bz3x.assistant.apk
+          sha256sum ru.bz3x.assistant.apk | tee ru.bz3x.assistant.apk.sha256
+
+      # Двойнику и выпуску APK передаётся через кэш Actions: место под артефакты (500 МБ
+      # на бесплатном тарифе) он не тратит, а APK весит 350–400 МБ.
+      - name: APK в кэш Actions
+        if: inputs.artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/apk"
+          cp ru.bz3x.assistant.apk ru.bz3x.assistant.apk.sha256 "$RUNNER_TEMP/apk/"
+        working-directory: android/app/build/outputs/apk/release
+
+      - if: inputs.artifact
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/apk
+          key: ${{ inputs.artifact }}-${{ github.run_id }}
+
+      - id: upload
+        if: ${{ !inputs.artifact }}
+        uses: actions/upload-artifact@v4
+        # По ветке главное — сборка и проверки APK; выгрузка удобство. Когда место под
+        # артефакты занято, прогон не краснеет, но пишет предупреждение.
+        continue-on-error: true
+        with:
+          name: toy-apk
+          path: |
+            android/app/build/outputs/apk/release/ru.bz3x.assistant.apk
+            android/app/build/outputs/apk/release/ru.bz3x.assistant.apk.sha256
+          # APK весит сотни мегабайт, а место под артефакты общее и маленькое.
+          retention-days: 3
+          compression-level: 0
+
+      - name: APK не выгружен
+        if: steps.upload.outcome == 'failure'
+        run: |
+          echo "::warning::APK собран и проверен, но не выгружен: место под артефакты Actions занято. Для папки переноса APK выпускается тегом toy-v* (toy-release.yml) в ветку toy-apk."
