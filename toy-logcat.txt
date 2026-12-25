@@ -1,0 +1,16 @@
+12-25 12:45:44.757   287   287 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 12:45:44.794   287   287 I AndroidRuntime: Using default boot image
+12-25 12:45:44.794   287   287 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:45:49.691   732   732 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 12:46:06.440  2808  2841 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 12:47:05.144  4053  4053 D AndroidRuntime: Shutting down VM
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: Process: com.android.car.settings, PID: 4053
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: android.app.RemoteServiceException: shell-induced crash
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2005)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)

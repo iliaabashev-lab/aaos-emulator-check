@@ -1,0 +1,11 @@
+--------- beginning of crash
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: Process: com.android.car.settings, PID: 4053
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: android.app.RemoteServiceException: shell-induced crash
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2005)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 12:47:05.144  4053  4053 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)

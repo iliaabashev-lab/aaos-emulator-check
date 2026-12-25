@@ -1,0 +1,394 @@
+Current Input Method Manager state:
+  Input Methods: mMethodMapUpdateCount=4
+  InputMethod #0:
+    mId=com.android.car.rotaryime/.RotaryIme mSettingsActivityName=null mIsVrOnly=false mSupportsSwitchingToNextInputMethod=false mInlineSuggestionsEnabled=false
+    mIsDefaultResId=0x0
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.android.car.rotaryime.RotaryIme
+        packageName=com.android.car.rotaryime
+        labelRes=0x7f0c002f nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=true directBootAware=false
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          packageName=com.android.car.rotaryime
+          labelRes=0x7f0c002f nonLocalizedLabel=null icon=0x0 banner=0x0
+          processName=com.android.car.rotaryime
+          taskAffinity=com.android.car.rotaryime
+          uid=1310183 flags=0x3088be45 privateFlags=0x8c001100 theme=0x0
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/system/app/RotaryIME/RotaryIME.apk
+          seinfo=default:targetSdkVersion=30
+          seinfoUser=:complete
+          dataDir=/data/user/13/com.android.car.rotaryime
+          deviceProtectedDataDir=/data/user_de/13/com.android.car.rotaryime
+          credentialProtectedDataDir=/data/user/13/com.android.car.rotaryime
+          enabled=true minSdkVersion=30 targetSdkVersion=30 versionCode=30 targetSandboxVersion=1
+          supportsRtl=false
+          fullBackupContent=true
+          crossProfile=false
+          HiddenApiEnforcementPolicy=2
+          usesNonSdkApi=false
+          allowsPlaybackCapture=true
+  InputMethod #1:
+    mId=com.google.android.apps.automotive.inputmethod/.InputMethodService mSettingsActivityName=com.google.android.apps.automotive.inputmethod.settings.SettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=true mInlineSuggestionsEnabled=false
+    mIsDefaultResId=0x7f05004d
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.google.android.apps.automotive.inputmethod.InputMethodService
+        packageName=com.google.android.apps.automotive.inputmethod
+        labelRes=0x7f130229 nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=false directBootAware=true
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.automotive.inputmethod.App
+          packageName=com.google.android.apps.automotive.inputmethod
+          labelRes=0x7f130040 nonLocalizedLabel=null icon=0x7f100000 banner=0x0
+          className=com.google.android.apps.automotive.inputmethod.App
+          processName=com.google.android.apps.automotive.inputmethod
+          taskAffinity=com.google.android.apps.automotive.inputmethod
+          uid=1310202 flags=0x30c8be45 privateFlags=0x8c081100 theme=0x7f14000c
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/system/product/app/SDKAndroidAutoIMEPrebuilt/SDKAndroidAutoIMEPrebuilt.apk
+          resourceDirs=[/system/product/overlay/googlecarui-overlayable-com-google-android-apps-automotive-inputmethod/googlecarui-overlayable-com-google-android-apps-automotive-inputmethod.apk]
+          seinfo=default:targetSdkVersion=29
+          seinfoUser=:complete
+          dataDir=/data/user/13/com.google.android.apps.automotive.inputmethod
+          deviceProtectedDataDir=/data/user_de/13/com.google.android.apps.automotive.inputmethod
+          credentialProtectedDataDir=/data/user/13/com.google.android.apps.automotive.inputmethod
+          sharedLibraryFiles=[/system/framework/android.test.base.jar]
+          enabled=true minSdkVersion=28 targetSdkVersion=29 versionCode=1046304 targetSandboxVersion=1
+          supportsRtl=true
+          fullBackupContent=true
+          crossProfile=false
+          HiddenApiEnforcementPolicy=2
+          usesNonSdkApi=false
+          allowsPlaybackCapture=true
+  InputMethod #2:
+    mId=com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService mSettingsActivityName=com.google.android.apps.search.transcription.voiceime.settings.VoiceImeSettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=false mInlineSuggestionsEnabled=false
+    mIsDefaultResId=0x0
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=com.google.android.voicesearch.ime.VoiceInputMethodService
+        packageName=com.google.android.carassistant
+        labelRes=0x7f140703 nonLocalizedLabel=null icon=0x0 banner=0x0
+        processName=com.google.android.carassistant:search
+        enabled=true exported=true directBootAware=false
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=com.google.android.apps.gsa.binaries.auto.app.AutoEmbeddedRoot_Application
+          packageName=com.google.android.carassistant
+          labelRes=0x7f140007 nonLocalizedLabel=null icon=0x7f100005 banner=0x0
+          className=com.google.android.apps.gsa.binaries.auto.app.AutoEmbeddedRoot_Application
+          processName=com.google.android.carassistant:search
+          taskAffinity=com.google.android.carassistant
+          uid=1310197 flags=0x30c8be45 privateFlags=0x8c080918 theme=0x0
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/system/product/priv-app/SDKGoogleSearchCarPrebuilt/SDKGoogleSearchCarPrebuilt.apk
+          resourceDirs=[/system/product/overlay/googlecarui-overlayable-com-google-android-carassistant/googlecarui-overlayable-com-google-android-carassistant.apk]
+          seinfo=default:privapp:targetSdkVersion=29
+          seinfoUser=:complete
+          dataDir=/data/user/13/com.google.android.carassistant
+          deviceProtectedDataDir=/data/user_de/13/com.google.android.carassistant
+          credentialProtectedDataDir=/data/user/13/com.google.android.carassistant
+          sharedLibraryFiles=[/system/framework/android.test.base.jar, /system/framework/org.apache.http.legacy.jar]
+          enabled=true minSdkVersion=28 targetSdkVersion=29 versionCode=800908070 targetSandboxVersion=1
+          supportsRtl=true
+          fullBackupContent=true
+          crossProfile=false
+          networkSecurityConfigRes=0x7f170029
+          HiddenApiEnforcementPolicy=2
+          usesNonSdkApi=false
+          allowsPlaybackCapture=true
+  InputMethod #3:
+    mId=helium314.keyboard/.latin.LatinIME mSettingsActivityName=helium314.keyboard.settings.SettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=true mInlineSuggestionsEnabled=true
+    mIsDefaultResId=0x7f050005
+    Service:
+      priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+      ServiceInfo:
+        name=helium314.keyboard.latin.LatinIME
+        packageName=helium314.keyboard
+        labelRes=0x7f0e008a nonLocalizedLabel=null icon=0x0 banner=0x0
+        enabled=true exported=true directBootAware=true
+        permission=android.permission.BIND_INPUT_METHOD
+        flags=0x0
+        ApplicationInfo:
+          name=helium314.keyboard.latin.App
+          packageName=helium314.keyboard
+          labelRes=0x7f0e008a nonLocalizedLabel=null icon=0x7f0d0000 banner=0x0
+          className=helium314.keyboard.latin.App
+          processName=helium314.keyboard
+          taskAffinity=helium314.keyboard
+          uid=1310220 flags=0x30c8be44 privateFlags=0x8c001100 theme=0x0
+          requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+          sourceDir=/data/app/~~HSpqtj9QoFTGmOmQkuHfzA==/helium314.keyboard-tZ7Zh9itvND3Q-b1Cr7bbw==/base.apk
+          seinfo=default:targetSdkVersion=30
+          seinfoUser=:complete
+          dataDir=/data/user/13/helium314.keyboard
+          deviceProtectedDataDir=/data/user_de/13/helium314.keyboard
+          credentialProtectedDataDir=/data/user/13/helium314.keyboard
+          enabled=true minSdkVersion=21 targetSdkVersion=37 versionCode=4201 targetSandboxVersion=1
+          supportsRtl=true
+          fullBackupContent=true
+          crossProfile=false
+          HiddenApiEnforcementPolicy=2
+          usesNonSdkApi=false
+          allowsPlaybackCapture=true
+  Clients:
+  Client ClientState{acea851 uid=1310153 pid=1353 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@ec88b6
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@921d9b7
+    sessionRequested=false
+    curSession=null
+  Client ClientState{e49a524 uid=10210 pid=792 displayId=1}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@384788d
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@6307a42
+    sessionRequested=false
+    curSession=null
+  Client ClientState{8f05a53 uid=1310193 pid=1695 displayId=2}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@90def90
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@34d1089
+    sessionRequested=false
+    curSession=null
+  Client ClientState{5cff88e uid=1000 pid=550 displayId=0}:
+    client=android.view.inputmethod.InputMethodManager$1@2823d02
+    inputContext=ControlledInputConnectionWrapper{connection=android.view.inputmethod.BaseInputConnection@31c48af finished=false mParentInputMethodManager.mActive=false mServedView=null}
+    sessionRequested=false
+    curSession=null
+  Client ClientState{78a74bc uid=1310156 pid=1872 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@aed2c45
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@cd70f9a
+    sessionRequested=false
+    curSession=null
+  Client ClientState{2ee3024 uid=1310195 pid=4628 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@a3dc025
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@e7445fa
+    sessionRequested=false
+    curSession=SessionState{uid 1310195 pid 4628 method 91572bb session e3027ab channel ClientState{2ee3024 uid=1310195 pid=4628 displayId=0} (server)}
+  Client ClientState{96ec0cb uid=1310193 pid=1695 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@ae820a8
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@8b947c1
+    sessionRequested=false
+    curSession=null
+  Client ClientState{b068b66 uid=1000 pid=550 displayId=2}:
+    client=android.view.inputmethod.InputMethodManager$1@7790c54
+    inputContext=ControlledInputConnectionWrapper{connection=android.view.inputmethod.BaseInputConnection@7269ea7 finished=false mParentInputMethodManager.mActive=false mServedView=null}
+    sessionRequested=false
+    curSession=null
+  Client ClientState{bf29f54 uid=10210 pid=792 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@1d19efd
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@95ff7f2
+    sessionRequested=false
+    curSession=null
+  Client ClientState{2947e43 uid=10151 pid=1302 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@2845cc0
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@31e2df9
+    sessionRequested=false
+    curSession=null
+  Client ClientState{d71a13e uid=10151 pid=1302 displayId=1}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@c76bb9f
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@7b284ec
+    sessionRequested=false
+    curSession=null
+  Client ClientState{72380e8 uid=1310193 pid=1695 displayId=3}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@60ab0b5
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@562934a
+    sessionRequested=false
+    curSession=SessionState{uid 1310193 pid 1695 method 91572bb session eb903d8 channel ClientState{72380e8 uid=1310193 pid=1695 displayId=3} (server)}
+  Client ClientState{476c102 uid=1301000 pid=4561 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@fd92e08
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@daf39a1
+    sessionRequested=false
+    curSession=SessionState{uid 1301000 pid 4561 method 91572bb session ab0c7c6 channel ClientState{476c102 uid=1301000 pid=4561 displayId=0} (server)}
+  Client ClientState{502a331 uid=1000 pid=550 displayId=1}:
+    client=android.view.inputmethod.InputMethodManager$1@c6a3a05
+    inputContext=ControlledInputConnectionWrapper{connection=android.view.inputmethod.BaseInputConnection@8be9a16 finished=false mParentInputMethodManager.mActive=false mServedView=null}
+    sessionRequested=false
+    curSession=null
+  Client ClientState{f1e7f97 uid=1310143 pid=1946 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@a68584
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@bad416d
+    sessionRequested=false
+    curSession=null
+  Client ClientState{a0241a2 uid=1310220 pid=2604 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@8417e33
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@6c875f0
+    sessionRequested=false
+    curSession=null
+  Client ClientState{ee98769 uid=1310219 pid=1758 displayId=0}:
+    client=com.android.internal.view.IInputMethodClient$Stub$Proxy@4e6d5ee
+    inputContext=com.android.internal.view.IInputContext$Stub$Proxy@f8bca8f
+    sessionRequested=false
+    curSession=null
+  mCurMethodId=helium314.keyboard/.latin.LatinIME
+  mCurClient=ClientState{2ee3024 uid=1310195 pid=4628 displayId=0} mCurSeq=4
+  mCurPerceptible=true
+  mCurFocusedWindow=android.os.BinderProxy@b0b8c32 softInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE|IS_FORWARD_NAVIGATION client=ClientState{2ee3024 uid=1310195 pid=4628 displayId=0}
+  mCurId=helium314.keyboard/.latin.LatinIME mHaveConnection=true mBoundToMethod=true mVisibleBound=true
+  mCurToken=android.os.Binder@4a3b9dd
+  mCurTokenDisplayId=0
+  mCurHostInputToken=null
+  mCurIntent=Intent { act=android.view.InputMethod cmp=helium314.keyboard/.latin.LatinIME (has extras) }
+  mCurMethod=com.android.internal.view.IInputMethod$Stub$Proxy@91572bb
+  mEnabledSession=SessionState{uid 1310195 pid 4628 method 91572bb session e3027ab channel ClientState{2ee3024 uid=1310195 pid=4628 displayId=0} (server)}
+  mShowRequested=true mShowExplicitlyRequested=false mShowForced=false mInputShown=true
+  mInFullscreenMode=false
+  mSystemReady=true mInteractive=true
+  mSettingsObserver=SettingsObserver{mUserId=13 mRegistered=true mLastEnabled=}
+  mSwitchingController:
+    mSwitchingAwareRotationList:
+      rank=0 item=ImeSubtypeListItem{mImeName=HeliBoard mSubtypeName= mSubtypeId=0 mIsSystemLocale=false mIsSystemLanguage=false}
+      rank=1 item=ImeSubtypeListItem{mImeName=Клавиатура Google Aut… mSubtypeName=Многоязычный ввод mSubtypeId=0 mIsSystemLocale=false mIsSystemLanguage=false}
+    mSwitchingUnawareRotationList:
+  mSettings:
+    mCurrentUserId=13
+    mCurrentProfileIds=[13]
+    mCopyOnWrite=false
+    mEnabledInputMethodsStrCache=com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService:helium314.keyboard/.latin.LatinIME
+  mStartInputHistory:
+   StartInput #0:
+    time=2026-12-25 12:38:37.862 (timestamp=35374) reason=SESSION_CREATED_BY_IME restarting=false
+    imeToken=android.os.Binder@4a3b9dd [helium314.keyboard/.latin.LatinIME] imeUserId=13 imeDisplayId=0
+    targetWin=android.os.BinderProxy@964565b [com.google.android.apps.maps] targetUserId=13 targetDisplayId=3 clientBindSeq=1
+    softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+    inputType=0x0 imeOptions=0x0 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+   StartInput #1:
+    time=2026-12-25 12:38:45.095 (timestamp=42608) reason=WINDOW_FOCUS_GAIN restarting=false
+    imeToken=android.os.Binder@4a3b9dd [helium314.keyboard/.latin.LatinIME] imeUserId=13 imeDisplayId=0
+    targetWin=android.os.BinderProxy@964565b [com.google.android.apps.maps] targetUserId=13 targetDisplayId=3 clientBindSeq=2
+    softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+    inputType=0x0 imeOptions=0x0 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+   StartInput #2:
+    time=2026-12-25 12:40:57.304 (timestamp=174817) reason=SESSION_CREATED_BY_IME restarting=false
+    imeToken=android.os.Binder@4a3b9dd [helium314.keyboard/.latin.LatinIME] imeUserId=13 imeDisplayId=0
+    targetWin=android.os.BinderProxy@44e797 [com.android.car.settings] targetUserId=13 targetDisplayId=0 clientBindSeq=3
+    softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+    inputType=0x0 imeOptions=0x0 fieldId=0xffffffff fieldName=null actionId=0 actionLabel=null
+   StartInput #3:
+    time=2026-12-25 12:41:05.119 (timestamp=182632) reason=SESSION_CREATED_BY_IME restarting=false
+    imeToken=android.os.Binder@4a3b9dd [helium314.keyboard/.latin.LatinIME] imeUserId=13 imeDisplayId=0
+    targetWin=android.os.BinderProxy@b0b8c32 [com.android.settings.intelligence] targetUserId=13 targetDisplayId=0 clientBindSeq=4
+    softInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE|IS_FORWARD_NAVIGATION
+    inputType=0x1 imeOptions=0x3 fieldId=0x7f0800a0 fieldName=null actionId=0 actionLabel=null
+  mSoftInputShowHideHistory:
+   SoftInputShowHideHistory #0:
+    time=2026-12-25 12:41:05.114 (timestamp=182627)
+    reason=SHOW_AUTO_EDITOR_FORWARD_NAV inFullscreenMode=false
+    requestClient=ClientState{2ee3024 uid=1310195 pid=4628 displayId=0}
+    focusedWindowName=94e1d83 com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity
+    requestWindowName=94e1d83 com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity
+    imeControlTargetName=1b0cd84 com.android.car.settings/com.android.car.settings.common.CarSettingActivities$HomepageActivity
+    imeTargetNameFromWm=94e1d83 com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity
+    editorInfo:  inputType=1 privateImeOptions=null fieldId (viewId)=2131230880
+    focusedWindowSoftInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE|IS_FORWARD_NAVIGATION
+   SoftInputShowHideHistory #1:
+    time=2026-12-25 12:41:05.119 (timestamp=182632)
+    reason=ATTACH_NEW_INPUT inFullscreenMode=false
+    requestClient=ClientState{2ee3024 uid=1310195 pid=4628 displayId=0}
+    focusedWindowName=94e1d83 com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity
+    requestWindowName=94e1d83 com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity
+    imeControlTargetName=1b0cd84 com.android.car.settings/com.android.car.settings.common.CarSettingActivities$HomepageActivity
+    imeTargetNameFromWm=94e1d83 com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity
+    editorInfo:  inputType=1 privateImeOptions=null fieldId (viewId)=2131230880
+    focusedWindowSoftInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE|IS_FORWARD_NAVIGATION
+ 
+Input method client state for android.view.inputmethod.InputMethodManager@ec76328:
+  mService=com.android.internal.view.IInputMethodManager$Stub$Proxy@40b9841
+  mMainLooper=Looper (main, tid 2) {499d1e6}
+  mIInputContext=ControlledInputConnectionWrapper{connection=android.view.inputmethod.BaseInputConnection@156a327 finished=false mParentInputMethodManager.mActive=true mServedView=null}
+  mActive=true mRestartOnNextWindowFocus=false mBindSequence=4 mCurId=helium314.keyboard/.latin.LatinIME
+  mFullscreenMode=false
+  mCurMethod=com.android.internal.view.IInputMethodSession$Stub$Proxy@ec389d4
+  mCurRootView=android.view.ViewRootImpl@b38777d
+  mServedView=com.android.car.ui.toolbar.CarUiEditText{b7a33f3 VFED..CL. .F...... 0,0-1826,96 #7f0800a0 app:id/car_ui_toolbar_search_bar aid=1073741824}
+  mNextServedView=com.android.car.ui.toolbar.CarUiEditText{b7a33f3 VFED..CL. .F...... 0,0-1826,96 #7f0800a0 app:id/car_ui_toolbar_search_bar aid=1073741824}
+  mServedConnecting=false
+  mCurrentTextBoxAttribute:
+    inputType=0x1 imeOptions=0x3 privateImeOptions=null
+    actionLabel=null actionId=0
+    initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0
+    hintText=Введите запрос label=null
+    packageName=com.android.settings.intelligence autofillId=1073741824 fieldId=2131230880 fieldName=null
+    extras=null
+    hintLocales=null
+    contentMimeTypes=null
+  mServedInputConnectionWrapper=ControlledInputConnectionWrapper{connection=com.android.internal.widget.EditableInputConnection@3212672 finished=false mParentInputMethodManager.mActive=true mServedView=com.android.car.ui.toolbar.CarUiEditText{b7a33f3 VFED..CL. .F...... 0,0-1826,96 #7f0800a0 app:id/car_ui_toolbar_search_bar aid=1073741824}}
+  mCompletions=null
+  mCursorRect=Rect(0, 0 - 0, 0)
+  mCursorSelStart=0 mCursorSelEnd=0 mCursorCandStart=-1 mCursorCandEnd=-1
+ 
+Input method service state for helium314.keyboard.latin.LatinIME@196489b:
+  mViewsCreated=true
+  mDecorViewVisible=true mDecorViewWasVisible=true mWindowVisible=true mInShowWindow=false
+  Configuration={1.0 310mcc260mnc [ru_RU,en_US] ldltr sw1080dp w1920dp h1004dp 160dpi xlrg long land car finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.18}
+  mToken=android.os.BinderProxy@d8b3013
+  mInputBinding=InputBinding{android.os.BinderProxy@6b803cf / uid 1310195 / pid 4628}
+  mInputConnection=InputConnectionWrapper{idHash=#e9ce15c mMissingMethods=}
+  mStartedInputConnection=InputConnectionWrapper{idHash=#e9e2c65 mMissingMethods=}
+  mInputStarted=true mInputViewStarted=true mCandidatesViewStarted=false
+  mInputEditorInfo:
+    inputType=0x1 imeOptions=0x3 privateImeOptions=null
+    actionLabel=null actionId=0
+    initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0
+    hintText=Введите запрос label=null
+    packageName=com.android.settings.intelligence autofillId=1073741824 fieldId=2131230880 fieldName=null
+    extras=null
+    hintLocales=null
+    contentMimeTypes=null
+  mShowInputRequested=true mLastShowInputRequested=true mCanPreRender=false mIsPreRendered=false mShowInputFlags=0x0
+  mCandidatesVisibility=4 mFullscreenApplied=true mIsFullscreen=false mExtractViewHidden=false
+  mExtractedText: null
+  mExtractedToken=0
+  mIsInputViewShown=true mStatusIcon=0
+Last computed insets:
+  contentTopInsets=586 visibleTopInsets=586 touchableInsets=3 touchableRegion=SkRegion((0,586,1920,1104))
+ mSettingsObserver=SettingsObserver{mShowImeWithHardKeyboard=2}
+LatinIME state :
+  VersionCode = 4201
+  VersionName = 4.2
+  Keyboard mode = TEXT
+Current settings :
+   mSpacingAndPunctuations = mSortedSymbolsPrecededBySpace = [38, 40, 91, 123]
+   mSortedSymbolsFollowedBySpace = [33, 36, 38, 41, 44, 46, 58, 59, 63, 93, 125, 163, 8364]
+   mSortedWordConnectors = [39, 45]
+   mSortedWordSeparators = [9, 10, 32, 33, 34, 38, 40, 41, 42, 43, 44, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 95, 123, 124, 125, 160, 8220, 8222, 8230, 8253]
+   mSentenceSeparator = 46
+   mSentenceSeparatorAndSpace = . 
+   mCurrentLanguageHasSpaces = true
+   mUsesAmericanTypography = false
+   mUsesGermanRules = false
+   mAutoCap = true
+   mVibrateOn = false
+   mSoundOn = false
+   mKeyPreviewPopupOn = true
+   mShowsVoiceInputKey = true
+   mLanguageSwitchKeyToOtherImes = false
+   mLanguageSwitchKeyToOtherSubtypes = true
+   mUsePersonalizedDicts = true
+   mUseDoubleSpacePeriod = true
+   mBlockPotentiallyOffensive = true
+   mBigramPredictionEnabled = true
+   mGestureInputEnabled = false
+   mGestureTrailEnabled = true
+   mGestureFloatingPreviewTextEnabled = true
+   mSlidingKeyInputPreviewEnabled = true
+   mKeyLongpressTimeout = 300
+   mLocale = ru
+   mInputAttributes = InputAttributes: inputType=0x00000001 shouldShowSuggestions insertSpaces targetApp=com.android.settings.intelligence
+
+   mKeypressVibrationDuration = -1
+   mKeypressSoundVolume = -0.01
+   mAutoCorrectEnabled = false
+   mAutoCorrectionThreshold = 3.4028235E38
+   mAutoCorrectionEnabledPerUserSettings = true
+   mSuggestionsEnabledPerUserSettings = true
+   mDisplayOrientation = 2
+   mAppWorkarounds = 
+UserHistoryDictionary.ru: UserHistoryDictionary.ru / 0 bytes
+userunigram.ru: userunigram.ru / 0 bytes

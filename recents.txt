@@ -1,0 +1,106 @@
+ACTIVITY MANAGER RECENT TASKS (dumpsys activity recents)
+mRecentsUid=-1
+mRecentsComponent=null
+mFreezeTaskListReordering=false
+mFreezeTaskListReorderingPendingTimeout=false
+  Recent tasks:
+  * Recent #0: Task{3302d63 #1300014 visible=true type=standard mode=fullscreen translucent=false A=1301000:com.android.car.settings U=13 StackId=1300014 sz=1}
+    userId=13 effectiveUid=u13s1000 mCallingUid=2000 mUserSetupComplete=true mCallingPackage=com.android.shell mCallingFeatureId=null
+    affinity=1301000:com.android.car.settings
+    intent={act=android.settings.SETTINGS flg=0x10000000 cmp=com.android.car.settings/.common.CarSettingActivities$HomepageActivity}
+    mActivityComponent=com.android.car.settings/.common.CarSettingActivities$HomepageActivity
+    autoRemoveRecents=false isPersistable=true activityType=1
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{eae6f92 u13 com.android.car.settings/.common.CarSettingActivities$HomepageActivity t1300014}]
+    askedCompatMode=false inRecents=true isAvailable=true
+    mRootProcess=ProcessRecord{8117fb6 4105:com.android.car.settings/u13s1000}
+    taskId=1300014 stackId=1300014
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true
+    lastActiveTime=120549 (inactive for 24s)
+  * Recent #1: Task{454face #1300017 visible=true type=standard mode=fullscreen translucent=false I=com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity U=13 StackId=1300017 sz=1}
+    userId=13 effectiveUid=u13a193 mCallingUid=u13a156 mUserSetupComplete=true mCallingPackage=com.android.car.carlauncher mCallingFeatureId=null
+    intent={act=android.intent.action.VIEW flg=0x10000000 cmp=com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity}
+    origActivity=com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity
+    mActivityComponent=com.google.android.apps.maps/com.google.android.apps.gmm.car.embedded.activity.LimitedMapsActivity
+    autoRemoveRecents=false isPersistable=true activityType=1
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{717b3c9 u13 com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity t1300017}]
+    askedCompatMode=false inRecents=true isAvailable=true
+    mRootProcess=ProcessRecord{47dce6b 4007:com.google.android.apps.maps/u13a193}
+    taskId=1300017 stackId=1300017
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_RESIZEABLE mSupportsPictureInPicture=true isResizeable=true
+    lastActiveTime=133682 (inactive for 11s)
+  * Recent #2: Task{5665899 #1300011 visible=true type=home mode=fullscreen translucent=false A=1310156:com.android.car.carlauncher U=13 StackId=1 sz=1}
+    userId=13 effectiveUid=u13a156 mCallingUid=0 mUserSetupComplete=true mCallingPackage=null mCallingFeatureId=null
+    affinity=1310156:com.android.car.carlauncher
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.car.carlauncher/.CarLauncher}
+    mActivityComponent=com.android.car.carlauncher/.CarLauncher
+    autoRemoveRecents=false isPersistable=true activityType=2
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{79b18b0 u13 com.android.car.carlauncher/.CarLauncher t1300011}]
+    askedCompatMode=false inRecents=true isAvailable=true
+    mRootProcess=ProcessRecord{6a9063f 1848:com.android.car.carlauncher/u13a156}
+    taskId=1300011 stackId=1
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_UNRESIZEABLE mSupportsPictureInPicture=false isResizeable=false
+    lastActiveTime=132584 (inactive for 12s)
+  * Recent #3: Task{9c5ddab #1300012 visible=false type=standard mode=fullscreen translucent=true I=com.google.android.apps.maps/com.google.android.apps.gmm.car.embedded.auxiliarymap.EmbeddedClusterActivity U=13 StackId=1300012 sz=0}
+    userId=13 effectiveUid=u13a193 mCallingUid=u0a151 mUserSetupComplete=true mCallingPackage=android.car.cluster mCallingFeatureId=null
+    intent={act=android.intent.action.MAIN flg=0x10800000 cmp=com.google.android.apps.maps/com.google.android.apps.gmm.car.embedded.auxiliarymap.EmbeddedClusterActivity}
+    mActivityComponent=com.google.android.apps.maps/com.google.android.apps.gmm.car.embedded.auxiliarymap.EmbeddedClusterActivity
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[]
+    askedCompatMode=false inRecents=true isAvailable=true
+    taskId=1300012 stackId=1300012
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true
+    lastActiveTime=23941 (inactive for 121s)
+  * Recent #4: Task{ce13c23 #1300004 visible=true type=standard mode=fullscreen translucent=false A=10151:android.car.cluster U=0 StackId=1300004 sz=1}
+    userId=0 effectiveUid=u0a151 mCallingUid=u0a151 mUserSetupComplete=true mCallingPackage=android.car.cluster mCallingFeatureId=null
+    affinity=10151:android.car.cluster
+    intent={flg=0x10000000 cmp=android.car.cluster/.MainClusterActivity}
+    mActivityComponent=android.car.cluster/.MainClusterActivity
+    autoRemoveRecents=false isPersistable=true activityType=1
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{2d38152 u0 android.car.cluster/.MainClusterActivity t1300004}]
+    askedCompatMode=false inRecents=true isAvailable=true
+    mRootProcess=ProcessRecord{c7d50c3 1183:android.car.cluster/u0a151}
+    taskId=1300004 stackId=1300004
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true
+    lastActiveTime=20896 (inactive for 124s)
+  * Recent #5: Task{bd085fe #1300005 visible=false type=home mode=fullscreen translucent=true A=10156:com.android.car.carlauncher U=0 StackId=1 sz=1}
+    userId=0 effectiveUid=u0a156 mCallingUid=0 mUserSetupComplete=true mCallingPackage=null mCallingFeatureId=null
+    affinity=10156:com.android.car.carlauncher
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.car.carlauncher/.CarLauncher}
+    mActivityComponent=com.android.car.carlauncher/.CarLauncher
+    autoRemoveRecents=false isPersistable=true activityType=2
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{b42c34c u0 com.android.car.carlauncher/.CarLauncher t1300005}]
+    askedCompatMode=false inRecents=true isAvailable=true
+    mRootProcess=ProcessRecord{aa3977c 1244:com.android.car.carlauncher/u0a156}
+    taskId=1300005 stackId=1
+    mHasBeenVisible=false
+    mResizeMode=RESIZE_MODE_UNRESIZEABLE mSupportsPictureInPicture=false isResizeable=false
+    lastActiveTime=20412 (inactive for 124s)
+
+  Visible recent tasks (most recent first):
+  * RecentTaskInfo #0: 
+    id=1300014 stackId=1300014 userId=13 hasTask=true lastActiveTime=120549
+    baseIntent=Intent { act=android.settings.SETTINGS flg=0x10000000 cmp=com.android.car.settings/.common.CarSettingActivities$HomepageActivity }
+    baseActivity={com.android.car.settings/com.android.car.settings.common.CarSettingActivities$HomepageActivity}
+    topActivity={com.android.car.settings/com.android.car.settings.common.CarSettingActivities$HomepageActivity}
+    realActivity={com.android.car.settings/com.android.car.settings.common.CarSettingActivities$HomepageActivity}
+    isExcluded=false activityType=standard windowingMode=standard supportsSplitScreenMultiWindow=false
+    taskDescription { colorBackground=#ff000000 colorPrimary=#ff282a2d iconRes=/0 iconBitmap=false resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION minWidth=-1 minHeight=-1 }
+  * RecentTaskInfo #1: 
+    id=1300017 stackId=1300017 userId=13 hasTask=true lastActiveTime=133682
+    baseIntent=Intent { act=android.intent.action.VIEW flg=0x10000000 cmp=com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity }
+    baseActivity={com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity}
+    topActivity={com.google.android.apps.maps/com.google.android.apps.gmm.car.embedded.activity.LimitedMapsActivity}
+    origActivity={com.google.android.apps.maps/com.google.android.maps.LimitedMapsActivity}
+    realActivity={com.google.android.apps.maps/com.google.android.apps.gmm.car.embedded.activity.LimitedMapsActivity}
+    isExcluded=false activityType=standard windowingMode=standard supportsSplitScreenMultiWindow=false
+    taskDescription { colorBackground=#fffafafa colorPrimary=#fff5f5f5 iconRes=/0 iconBitmap=false resizeMode=RESIZE_MODE_RESIZEABLE minWidth=-1 minHeight=-1 }

@@ -1,0 +1,68 @@
+Машина по документам: Twin AAOS 11 2025, VIN LTW**********0001
+Ищу машину ...
+Машина на связи (emulator-5558). Читаю данные, в машине ничего не меняется ...
+Откат шага 2: удалить настройку global/ntp_server
+Откат шага 1: вернуть настройку global/auto_time_zone = '1'
+Откат шага 4: вернуть настройку secure/default_input_method = 'com.google.android.apps.automotive.inputmethod/.InputMethodService'
+Откат шага 3: вернуть настройку secure/enabled_input_methods = 'com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService'
+Откат шага 2: отозвать у helium314.keyboard разрешение android.permission.READ_CONTACTS
+Откат шага 1: удалить helium314.keyboard у пользователя 13
+Откат шага 16: остановить ru.bz3x.assistant
+Откат шага 15: остановить ru.bz3x.assistant
+Откат шага 14: вернуть настройку secure/enabled_accessibility_services = 'com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService'
+Откат шага 13: убрать ru.bz3x.assistant из белого списка энергосбережения
+Откат шага 12: ru.bz3x.assistant: RUN_ANY_IN_BACKGROUND = default
+Откат шага 11: ru.bz3x.assistant: RUN_IN_BACKGROUND = default
+Откат шага 10: ru.bz3x.assistant: WRITE_SETTINGS = default
+Откат шага 9: ru.bz3x.assistant: SYSTEM_ALERT_WINDOW = default
+Откат шага 8: отозвать у ru.bz3x.assistant разрешение android.car.permission.CAR_SPEED
+Откат шага 7: отозвать у ru.bz3x.assistant разрешение android.permission.ACCESS_COARSE_LOCATION
+Откат шага 6: отозвать у ru.bz3x.assistant разрешение android.permission.ACCESS_FINE_LOCATION
+Откат шага 5: отозвать у ru.bz3x.assistant разрешение android.permission.READ_PHONE_STATE
+Откат шага 4: отозвать у ru.bz3x.assistant разрешение android.permission.CALL_PHONE
+Откат шага 3: отозвать у ru.bz3x.assistant разрешение android.permission.READ_CONTACTS
+Откат шага 2: отозвать у ru.bz3x.assistant разрешение android.permission.RECORD_AUDIO
+Откат шага 1: удалить ru.bz3x.assistant у пользователя 13
+Откат шага 1: вернуть настройку system/system_locales = 'en-US'
+Жду 15 с: Android сохраняет записанное на диск ...
+Перезагружаю магнитолу (обычная перезагрузка Android) ...
+Магнитола загрузилась, жду профиль водителя на экране ...
+
+Отчёт визита 20261225-124505Z
+Режим: откат всего, что программа записала в машину.
+Машина: Twin AAOS 11 2025, VIN LTW**********0001
+Магнитола: emulator-5558
+Профиль водителя: пользователь 13
+
+Что машина разрешает:
+  OK: Права adb: uid 2000, SELinux Enforcing, Android 11 (API 30), сборка user, водитель: пользователь 13.
+  OK: Можно: запись настроек (язык и разрешения).
+  ВНИМАНИЕ: Машина не даёт: скрытие приложений (pm hide). Шаг пойдёт запасным путём или будет пропущен.
+  ВНИМАНИЕ: Не проверено: отключение приложений для водителя (pm disable-user). Первая попытка покажет, пускает ли машина.
+  ВНИМАНИЕ: Не проверено: установка APK по сессии (pm install-create). Первая попытка покажет, пускает ли машина.
+  OK: Можно: выдача разрешений (pm grant).
+  OK: Можно: режимы appops (окна поверх, фон).
+  OK: Можно: белый список энергосбережения.
+  OK: Можно: доступ к уведомлениям (мост навигации).
+
+Перезагрузка: выполнена, магнитола загрузилась, на экране водитель.
+
+Что вернётся, новое первым:
+  Слой автономности (2026-12-25 12:37 UTC): вернуть шагов 2
+  Модуль 4, приложения (2026-12-25 12:37 UTC): вернуть шагов 4
+  Модуль 3, голос (2026-12-25 12:36 UTC): вернуть шагов 16
+  Модуль 1, экран 14,6" (2026-12-25 12:36 UTC): вернуть шагов 1
+
+Откат:
+  autonomy: откачено шагов 2
+  apps: откачено шагов 4
+  voice: откачено шагов 16
+  localization.center: откачено шагов 1
+
+ИТОГ: машина возвращена в состояние до программы.
+
+Данные Фазы 0: /home/runner/work/_temp/bz3x-data/vehicles/v-c9888a02c7adf2244355/phase0/20261225-124505Z
+
+Журнал команд adb: /home/runner/work/_temp/bz3x-data/vehicles/v-c9888a02c7adf2244355/phase0/20261225-124505Z/debug.jsonl
+
+Отчёт сохранён: /home/runner/work/_temp/bz3x-data/vehicles/v-c9888a02c7adf2244355/phase0/20261225-124505Z/visit-report.txt

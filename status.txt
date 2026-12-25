@@ -1,0 +1,27 @@
+Прогон 627ec168-bad9-4447-9968-abc5dc44d69f  2026-12-25 12:36 UTC  localization.center
+  1. проверен     настройка system/system_locales = 'ru-RU,en-US'
+Прогон fa8edc00-d006-422f-9320-ca2822e5c483  2026-12-25 12:36 UTC  voice
+  1. проверен     установить ru.bz3x.assistant версии 12 (файлов: 1)
+  2. проверен     выдать ru.bz3x.assistant разрешение android.permission.RECORD_AUDIO
+  3. проверен     выдать ru.bz3x.assistant разрешение android.permission.READ_CONTACTS
+  4. проверен     выдать ru.bz3x.assistant разрешение android.permission.CALL_PHONE
+  5. проверен     выдать ru.bz3x.assistant разрешение android.permission.READ_PHONE_STATE
+  6. проверен     выдать ru.bz3x.assistant разрешение android.permission.ACCESS_FINE_LOCATION
+  7. проверен     выдать ru.bz3x.assistant разрешение android.permission.ACCESS_COARSE_LOCATION
+  8. проверен     выдать ru.bz3x.assistant разрешение android.car.permission.CAR_SPEED
+  9. проверен     ru.bz3x.assistant: SYSTEM_ALERT_WINDOW = allow
+  10. проверен     ru.bz3x.assistant: WRITE_SETTINGS = allow
+  11. проверен     ru.bz3x.assistant: RUN_IN_BACKGROUND = allow
+  12. проверен     ru.bz3x.assistant: RUN_ANY_IN_BACKGROUND = allow
+  13. проверен     добавить ru.bz3x.assistant в белый список энергосбережения
+  14. проверен     настройка secure/enabled_accessibility_services = 'com.android.car/com.android.car.pm.CarSafetyAccessibilityService:com.android.car.rotary/com.android.car.rotary.RotaryService:ru.bz3x.assistant/ru.bz3x.assistant.CarUi'
+  15. проверен     запустить ru.bz3x.assistant/.MainActivity
+  16. проверен     передать ключ облака приложению ru.bz3x.assistant
+Прогон 3706fd7b-4c4e-4f83-9113-5cbe757e901c  2026-12-25 12:37 UTC  apps
+  1. проверен     установить helium314.keyboard версии 4201 (файлов: 1)
+  2. проверен     выдать helium314.keyboard разрешение android.permission.READ_CONTACTS
+  3. проверен     настройка secure/enabled_input_methods = 'com.google.android.apps.automotive.inputmethod/.InputMethodService:com.google.android.carassistant/com.google.android.voicesearch.ime.VoiceInputMethodService:helium314.keyboard/.latin.LatinIME'
+  4. проверен     настройка secure/default_input_method = 'helium314.keyboard/.latin.LatinIME'
+Прогон da2afd38-258f-4fdd-8f1e-6bf2e5bc455e  2026-12-25 12:37 UTC  autonomy
+  1. проверен     настройка global/auto_time_zone = '0'
+  2. проверен     настройка global/ntp_server = 'ntp.msk-ix.ru'
